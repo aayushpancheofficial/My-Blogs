@@ -1,8 +1,16 @@
+---
+Title: "Building a Full-Stack College ERP: Architecture, RBAC & Lessons Learned"
+Date: "2026-11-30"
+summary: "A deep-dive case study on designing and developing a scalable ERP system using React, Node.js, Express, and MongoDB."
+tags: ["MERN Stack", "System Design", "Case Study", "Backend"]
+status: "In Progress"
+---
+
 Yeh raha hamara **Complete Professional Roadmap** with live progress tracking:
 
 ---
 
-# 🗺️ COLLEGE ERP — COMPLETE ROADMAP
+## 🗺️ COLLEGE ERP — COMPLETE ROADMAP / TRACK
 
 ### ✅ Phase 1: Planning & Architecture *(100% COMPLETE)*
 *   [x] **Task 1.1:** Finalize Scope & Roles (Admin, Faculty, Student + 6 approved extra modules)
@@ -67,19 +75,3 @@ Yeh raha hamara **Complete Professional Roadmap** with live progress tracking:
 *   [ ] **Task 8.5:** Professional GitHub README & API Documentation
 
 ---
-
-### 📍 Current Step: Task 2.3 (User Model)
-
-Humne Phase 1 aur Task 2.1, 2.2 successfully complete kar liye hain!
-
-Kya hum **Task 2.3 (User Model)** start karein?
-
-Ran command: `Get-Content "..\college-management-system-web-project\backend\models\user.js"`
-
-Aap aaram se time lijiye! 
-
-Roadmap aapke samne hai. Jab bhi aap ready hon:
-- Hum **Task 2.3 (User Model & Schema)** ko finalize kar sakte hain,
-- Ya agar aapka koi specific question ya doubt hai, toh bataiye — hum pehle usko discuss karenge!
-
-Aap kya karna chahte hain next?
