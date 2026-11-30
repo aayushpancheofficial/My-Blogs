@@ -97,7 +97,7 @@ And that feeling was special.
  ##### <span style="color:red">**To be continued...**</span>
  ##### *— Aayush*
 ---
-### *what i want*
+### what i want
 
 #### A life beyond ordinary
 
