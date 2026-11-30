@@ -1,11 +1,10 @@
 ---
 Title: "Building a Full-Stack College ERP: Architecture, RBAC & Lessons Learned"
-Date: "2026-11-30"
+date: "2026-11-30"
 summary: "A deep-dive case study on designing and developing a scalable ERP system using React, Node.js, Express, and MongoDB."
 tags: ["MERN Stack", "System Design", "Case Study", "Backend"]
 status: "In Progress"
 ---
-
 Yeh raha hamara **Complete Professional Roadmap** with live progress tracking:
 
 ---
