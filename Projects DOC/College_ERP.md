@@ -1,16 +1,21 @@
-| Metadata | Details |
-| :--- | :--- |
-| **Title** | Building a Full-Stack College ERP: Architecture, RBAC & Lessons Learned |
-| **Date** | 2026-11-30 |
-| **Summary** | A deep-dive case study on designing and developing a scalable ERP system using React, Node.js, Express, and MongoDB. |
-| **Tags** | `MERN Stack`, `System Design`, `Case Study`, `Backend` |
-| **Status** | `In Progress` |
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/41136a2e-1a08-4864-a3b1-24f4a5416342" alt="College ERP Dashboard" width="850" />
+</p>
 
-Yeh raha hamara **Complete Professional Roadmap** with live progress tracking:
+---
+
+| **Title project** | Building a Full-Stack College ERP: Architecture, RBAC & Lessons Learned |
+| :--- | :--- |
+| **Git repo** | https://github.com/aayushpancheofficial/college-management-system-web-project |
+| **Live Link** | Not Available |
+| **Summary** | A deep-dive case study on designing and developing a scalable ERP system using React, Node.js, Express, and MongoDB. |
+| **Status** | `In Progress` |
 
 ---
 
 ## 🗺️ COLLEGE ERP — COMPLETE ROADMAP / TRACK
+
+Yeh raha hamara **Complete Professional Roadmap** with live progress tracking:
 
 ### ✅ Phase 1: Planning & Architecture *(100% COMPLETE)*
 *   [x] **Task 1.1:** Finalize Scope & Roles (Admin, Faculty, Student + 6 approved extra modules)
