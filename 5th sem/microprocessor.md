@@ -89,3 +89,5 @@
 ### [[Unit1 Microprocessor Notes.pdf]]
 ### [[Unit2 8086 Notes.pdf]]
 ### [[Unit3 ALP Interrupts Timing Notes.pdf]]
+### [[Unit4 Memory IO Interfacing Notes.pdf]]
+### [[Unit5 80386 Modern Processors Notes.pdf]]
