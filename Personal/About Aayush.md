@@ -133,7 +133,6 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
 
 ### ❤️ Videos
 
-
 <table>
   <tr>
     <td width="50%">
@@ -143,7 +142,7 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
     </td>
     <td width="50%">
       <iframe width="100%" height="240"
-        src="https://youtu.be/naWmHny-Hto"
+        src="https://www.youtube.com/embed/naWmHny-Hto"
         title="Video 2" allowfullscreen></iframe>
     </td>
   </tr>
@@ -159,19 +158,18 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
         title="Video 4" allowfullscreen></iframe>
     </td>
   </tr>
- 
- <tr>
-  <td width="50%">
-    <iframe width="100%" height="240"
-      src="https://www.youtube.com/embed/ZaJnbGEXWQk"
-      title="Video 6" allowfullscreen></iframe>
-  </td>
-  <td width="50%">
-    <iframe width="100%" height="240"
-      src="https://www.youtube.com/embed/FSCgfI3OG7s"
-      title="Video 7" allowfullscreen></iframe>
-  </td>
-</tr>
+  <tr>
+    <td width="50%">
+      <iframe width="100%" height="240"
+        src="https://www.youtube.com/embed/ZaJnbGEXWQk"
+        title="Video 5" allowfullscreen></iframe>
+    </td>
+    <td width="50%">
+      <iframe width="100%" height="240"
+        src="https://www.youtube.com/embed/FSCgfI3OG7s"
+        title="Video 6" allowfullscreen></iframe>
+    </td>
+  </tr>
 </table>
 
 <p align="center">
@@ -179,7 +177,6 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
     <img src="https://img.shields.io/badge/▶%20More%20Videos-Explore%20Playlist-red?style=flat-square&logo=youtube" alt="More Videos">
   </a>
 </p>
-
 
 
 ### 🖥 Anime I Love
