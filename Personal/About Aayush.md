@@ -149,7 +149,7 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
   <tr>
     <td width="50%">
       <iframe width="100%" height="240"
-        src="https://www.youtube.com/embed/2s5Ko9qINJM"
+        src="https://www.youtube.com/embed/L9iJoFdEY1M"
         title="Video 3" allowfullscreen></iframe>
     </td>
     <td width="50%">
@@ -170,8 +170,19 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
         title="Video 6" allowfullscreen></iframe>
     </td>
   </tr>
+  <tr>
+    <td width="50%">
+      <iframe width="100%" height="240"
+        src="https://www.youtube.com/embed/DNFn0XutzXQ"
+        title="Video 7" allowfullscreen></iframe>
+    </td>
+    <td width="50%">
+      <iframe width="100%" height="240"
+        src="https://www.youtube.com/embed/1BlwmsfrnnE"
+        title="Video 8" allowfullscreen></iframe>
+    </td>
+  </tr>
 </table>
-
 <p align="center">
   <a href="https://youtube.com/playlist?list=PLRyKnb8ObfM6lF_2yDbMDZ_I2JXmrXsJ3">
     <img src="https://img.shields.io/badge/▶%20More%20Videos-Explore%20Playlist-red?style=flat-square&logo=youtube" alt="More Videos">
