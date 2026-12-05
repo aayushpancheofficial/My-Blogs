@@ -92,5 +92,9 @@
   #  ---
   ## short notes
 
-  ### [[CN Unit1 Network Basics Notes.pdf]]
+  ### [[CN Unit1 Network Basics Notes.pdf]]  
+  ### [[CN Unit2 Data Link Layer Notes.pdf]]
+  ### [[CN Unit3 Network Layer Notes.pdf]]
+  ### [[CN Unit4 Transport Layer Notes.pdf]]
+     
    
