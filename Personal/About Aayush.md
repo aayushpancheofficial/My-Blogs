@@ -143,7 +143,7 @@ Because in the end, real happiness comes from <span style="color:red">growth, re
     </td>
     <td width="50%">
       <iframe width="100%" height="240"
-        src="https://www.youtube.com/embed/PB_AXgSnAFc"
+        src="https://youtu.be/naWmHny-Hto"
         title="Video 2" allowfullscreen></iframe>
     </td>
   </tr>
