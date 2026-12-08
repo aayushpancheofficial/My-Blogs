@@ -1,4 +1,4 @@
-# Unit III: NumPy — 8-Mark Exam Answers
+## Unit III: NumPy — 8-Mark Exam Answers
 
 Each answer is written in simple English, with definitions, important points, programs, outputs, and a short conclusion. In the exam, write the explanation first, then the code and output.
 
@@ -398,7 +398,150 @@ The 2-D shape `(3, 4)` contains `3 × 4 = 12` elements, and the 3-D shape `(2, 2
 `reshape()` changes the dimensions while preserving the values and total element count. `flatten()` converts a multi-dimensional array into a one-dimensional copy. These operations help arrange data for calculations and return it to a simple sequence when needed.
 ing changes the dimensions of an array, while flattening converts a multidimensional array into a one-dimensional array.
 
-# notes
+## unit 4 
+
+
+### Q3. What is Pandas Series? Explain its features with a suitable example. (8 Marks)
+
+#### 1. Introduction
+
+A **==Pandas Series==** is a ==one-dimensional labelled data structure== capable of holding data of any type (integers, strings, floating-point numbers, Python objects, etc.). It is conceptually similar to a ==single column in an Excel spreadsheet== or a 1D NumPy array with axis labels.
+
+A Series consists of two core components:
+
+* **Index:** Represents the ==axis labels== assigned to each data element (defaults to `0, 1, 2, ...` if not specified).
+* **Values:** Represents the ==actual data elements== stored inside the Series.
+
+---
+
+#### 2. Creating a Pandas Series
+
+The `pd.Series()` constructor is used to create a Series from lists, dictionaries, scalar values, or NumPy arrays.
+
+##### Syntax
+
+```python
+pandas.Series(data, index=None, dtype=None)
+
+```
+
+##### Example 1: Default Indexing
+
+```python
+import pandas as pd
+
+data = [10, 20, 30, 40]
+s = pd.Series(data)
+print(s)
+
+```
+
+**Output:**
+
+```text
+0    10
+1    20
+2    30
+3    40
+dtype: int64
+
+```
+
+* `0, 1, 2, 3` are ==default index labels==.
+* `10, 20, 30, 40` are ==data values==.
+* `int64` indicates the ==64-bit integer data type==.
+
+##### Example 2: Custom Indexing
+
+```python
+import pandas as pd
+
+marks = [85, 90, 75]
+s = pd.Series(marks, index=['Maths', 'Physics', 'Chemistry'])
+print(s)
+
+```
+
+**Output:**
+
+```text
+Maths        85
+Physics      90
+Chemistry    75
+dtype: int64
+
+```
+
+---
+
+#### 3. Key Features of Pandas Series
+
+1. **One-Dimensional Structure:** Stores data in a ==single linear axis==, making it ideal for representing individual attributes or columns.
+2. **Labelled Indexing:** Every element is mapped to an ==explicit index label==, allowing intuitive lookups instead of relying purely on numeric positions.
+3. **Heterogeneous Data Support:** Can store ==mixed data types== (converted to `object` dtype) or homogeneous types efficiently.
+4. **Value Mutability:** ==Data values can be modified== in-place after creation, though the size (length) of a Series is immutable.
+5. **Automatic Alignment:** Arithmetic operations between two Series ==automatically align data based on index labels==, inserting `NaN` for unmatched labels.
+6. **Vectorized Operations:** Supports ==element-wise mathematical and statistical operations== (`+`, `-`, `*`, `/`, `.sum()`, `.mean()`) without explicit loops.
+7. **Missing Data Handling:** Built-in support for detecting and handling missing values (`NaN`) using methods like `.isnull()`, `.dropna()`, and `.fillna()`.
+
+---
+
+#### 4. Basic Operations & Attributes on Series
+
+| Method / Attribute | Description |
+| --- | --- |
+| `s.head(n)` | Returns the ==first `n` elements== (default `5`). |
+| `s.tail(n)` | Returns the ==last `n` elements== (default `5`). |
+| `s.index` | Returns the ==index labels== of the Series. |
+| `s.values` | Returns the data as a ==NumPy ndarray==. |
+| `s.dtype` | Returns the ==data type== of the elements. |
+| `s.shape` | Returns a tuple representing the ==dimensions== `(n,)`. |
+| `s.sum()` / `s.mean()` | Computes the ==sum and average== of numeric values. |
+
+##### Example: Accessing & Mathematical Operations
+
+```python
+import pandas as pd
+
+s = pd.Series([10, 20, 30, 40], index=['A', 'B', 'C', 'D'])
+
+print("Element at B:", s['B'])      # Label-based access
+print("Sum:", s.sum())              # Aggregation
+print("Doubled:\n", s * 2)          # Vectorized multiplication
+
+```
+
+**Output:**
+
+```text
+Element at B: 20
+Sum: 100
+Doubled:
+ A    20
+B    40
+C    60
+D    80
+dtype: int64
+
+```
+
+---
+
+#### 5. Applications of Pandas Series
+
+* **Time-Series Analysis:** Representing ==date-indexed stock prices==, sensor logs, or weather records.
+* **Academic & Business Records:** Storing ==student test scores==, employee salaries, or daily product sales.
+* **Feature Engineering:** Acting as individual ==columns inside a Pandas DataFrame== during data preprocessing.
+
+---
+
+#### 6. Conclusion
+
+A **==Pandas Series==** combines the speed of NumPy arrays with flexible ==label-based indexing== and vectorized operations, serving as the foundational 1D building block for data manipulation and analysis in Python.
+
+
+
+## notes
 
 ### [[Python Unit1 Fundamentals Notes.pdf]]
 ### [[Data Analysis Unit2 Introduction Notes.pdf]]
