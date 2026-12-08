@@ -1,4 +1,1024 @@
-## UNIT 4
+## UNIT 3 NumPy 
+### Q1. What is NumPy `ndarray`? Explain its attributes and basic operations with suitable examples. (8 Marks)
+
+#### 1. Introduction to NumPy `ndarray`
+
+* **NumPy** stands for **Numerical Python**; it is a Python library used for **mathematical and numerical calculations**.
+
+
+* **`ndarray`** stands for **N-dimensional Array**. It is the main object of NumPy used to store **multiple elements of the same data type** in a single array.
+
+
+* It is **faster and more memory-efficient** than Python lists for numerical operations.
+
+
+
+##### Example
+
+```python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr)
+
+```
+
+##### Output
+
+```text
+[10 20 30 40]
+
+```
+
+---
+
+#### 2. Attributes of `ndarray`
+
+* **Attributes** are used to get **structural information** about an array.
+
+
+
+| Attribute | Description |
+| --- | --- |
+| **`ndim`** | Returns the **number of dimensions** (axes) of the array.
+
+ |
+| **`shape`** | Returns the **size of each dimension** as a tuple `(rows, columns)`.
+
+ |
+| **`size`** | Returns the **total number of elements** in the array.
+
+ |
+| **`dtype`** | Returns the **data type** of elements (e.g., `int64`, `float64`).
+
+ |
+| **`itemsize`** | Returns the **size of each element in bytes**.
+
+ |
+
+##### Example
+
+```python
+import numpy as np
+
+arr = np.array([[10, 20, 30], [40, 50, 60]])
+
+print(arr.ndim)
+print(arr.shape)
+print(arr.size)
+print(arr.dtype)
+print(arr.itemsize)
+
+```
+
+##### Output
+
+```text
+2
+(2, 3)
+6
+int64
+8
+
+```
+
+---
+
+#### 3. Basic Operations on `ndarray`
+
+NumPy provides built-in operations to perform element-wise calculations and manipulations directly on arrays:
+
+##### 1. Array Creation (`np.array()`)
+
+* Used to create a NumPy array from a Python list or tuple.
+
+
+
+```python
+arr = np.array([10, 20, 30])
+print(arr)
+
+```
+
+##### Output
+
+```text
+[10 20 30]
+
+```
+
+##### 2. Addition (`+`)
+
+* Adds corresponding elements of two arrays.
+
+
+
+```python
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+print(a + b)
+
+```
+
+##### Output
+
+```text
+[11 22 33]
+
+```
+
+##### 3. Subtraction (`-`)
+
+* Subtracts corresponding elements of two arrays.
+
+
+
+```python
+print(a - b)
+
+```
+
+##### Output
+
+```text
+[ 9 18 27]
+
+```
+
+##### 4. Multiplication (`*`)
+
+* Multiplies corresponding elements of two arrays.
+
+
+
+```python
+print(a * b)
+
+```
+
+##### Output
+
+```text
+[10 40 90]
+
+```
+
+##### 5. Indexing (`arr[index]`)
+
+* Used to access a **particular element** of an array using its index position.
+
+
+
+```python
+arr = np.array([10, 20, 30, 40])
+print(arr[0])
+
+```
+
+##### Output
+
+```text
+10
+
+```
+
+##### 6. Slicing (`arr[start:stop]`)
+
+* Used to access a **specific part or range** of an array.
+
+
+
+```python
+print(arr[1:3])
+
+```
+
+##### Output
+
+```text
+[20 30]
+
+```
+
+##### 7. Reshaping (`.reshape()`)
+
+* Used to **change the shape (dimensions)** of an array without changing its elements.
+
+
+
+```python
+arr = np.array([1, 2, 3, 4, 5, 6])
+print(arr.reshape(2, 3))
+
+```
+
+##### Output
+
+```text
+[[1 2 3]
+ [4 5 6]]
+
+```
+
+---
+
+#### 4. Advantages of NumPy `ndarray`
+
+* **Faster Execution:** Much faster than Python lists for numerical calculations.
+
+
+* **Memory Efficient:** Uses less memory by storing homogeneous data in contiguous blocks.
+
+
+* **Multi-Dimensional Support:** Easily handles 1D, 2D, and N-dimensional arrays.
+
+
+* **Rich Math Functions:** Provides built-in mathematical, statistical, and linear algebra functions.
+
+
+* **Simple Array Operations:** Makes element-wise calculations easy and loop-free.
+
+
+
+---
+
+#### 5. Conclusion
+
+* **NumPy `ndarray**` is an essential data structure in Python used to store and process numerical data efficiently.
+* Its **attributes** (`ndim`, `shape`, `size`, `dtype`, `itemsize`) provide quick structural details, while its **basic operations** make mathematical calculations fast and simple.
+
+---
+
+### Q2. Explain Indexing, Slicing, and Iteration in NumPy Array with suitable examples. (8 Marks)
+
+#### 1. Introduction
+
+* **NumPy** provides fast and flexible methods to **access, extract, and process** array elements without complex code.
+* The **three main methods** are:
+1. **Indexing**
+2. **Slicing**
+3. **Iteration**
+
+
+
+
+
+---
+
+#### 2. Indexing in NumPy Array
+
+* **Indexing** is used to access a **particular (single) element** from an array using its index position.
+* **Positive Indexing** starts from **`0`** (first element).
+* **Negative Indexing** starts from **`-1`** (last element).
+
+##### Example (1D Array Indexing)
+
+```python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[0])     # First element
+print(arr[2])     # Third element
+print(arr[-1])    # Last element
+
+```
+
+##### Output
+
+```text
+10
+30
+50
+
+```
+
+##### Example (2D Array Indexing)
+
+* Accessed using **`arr[row_index, column_index]`**.
+
+```python
+arr2d = np.array([[10, 20, 30], [40, 50, 60]])
+print(arr2d[1, 2])   # Row 1, Column 2 -> 60
+
+```
+
+---
+
+#### 3. Slicing in NumPy Array
+
+* **Slicing** is used to extract a **specific part or range of elements** from an array.
+
+##### Syntax
+
+```python
+array[start : stop : step]
+
+```
+
+* **`start`**: Starting index (included; default is `0`).
+* **`stop`**: Ending index (**excluded**; default is array length).
+* **`step`**: Interval or jump between elements (default is `1`).
+
+##### Example (1D Array Slicing)
+
+```python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[1:4])    # Index 1 to 3
+print(arr[:3])     # Start to index 2
+print(arr[::2])    # Every 2nd element
+
+```
+
+##### Output
+
+```text
+[20 30 40]
+[10 20 30]
+[10 30 50]
+
+```
+
+##### Example (2D Array Slicing)
+
+```python
+arr2d = np.array([[10, 20, 30], [40, 50, 60]])
+print(arr2d[0:2, 1:3])   # Both rows, columns 1 and 2
+
+```
+
+##### Output
+
+```text
+[[20 30]
+ [50 60]]
+
+```
+
+---
+
+#### 4. Iteration in NumPy Array
+
+* **Iteration** means accessing array elements **one by one** using a loop.
+* In NumPy, we commonly use a **`for` loop** (or `np.nditer()`) to traverse through elements.
+
+##### Example 1: Iteration in 1D Array
+
+```python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+
+for x in arr:
+    print(x)
+
+```
+
+##### Output
+
+```text
+10
+20
+30
+40
+
+```
+
+##### Example 2: Iteration in 2D Array
+
+* Iterating over a 2D array with a `for` loop traverses **row by row**.
+
+```python
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+for row in arr:
+    print(row)
+
+```
+
+##### Output
+
+```text
+[1 2 3]
+[4 5 6]
+
+```
+
+* *(Note: To iterate through every scalar element in a multi-dimensional array directly, **`np.nditer(arr)`** can also be used.)*
+
+---
+
+#### 5. Difference Between Indexing, Slicing, and Iteration
+
+| Feature | Indexing | Slicing | Iteration |
+| --- | --- | --- | --- |
+| **Purpose** | Accesses a **single element** | Accesses a **range of elements** | Accesses elements **one by one** |
+| **Mechanism** | Uses **index position** (`0`, `-1`) | Uses **`start:stop:step`** | Uses a **loop** (`for`) |
+| **Return Output** | Single value (scalar) | Sub-array (view) | Sequential values in each step |
+| **Example** | `arr[0]` | `arr[1:4]` | `for x in arr:` |
+
+---
+
+#### 6. Conclusion
+
+* **Indexing**, **slicing**, and **iteration** are fundamental operations for navigating and manipulating data in NumPy arrays.
+* **Indexing** fetches individual values, **slicing** extracts sub-arrays efficiently, and **iteration** processes elements sequentially, making array handling clean and fast.
+
+---
+
+### Q3. Explain Vectorization and Broadcasting in NumPy with their need and working examples. (8 Marks)
+
+#### 1. Introduction
+
+* **Vectorization** and **Broadcasting** are two core features of NumPy that make mathematical calculations **faster, shorter, and cleaner** without writing explicit `for` loops.
+
+
+
+---
+
+#### 2. Vectorization in NumPy
+
+* **Vectorization** means performing mathematical operations on an **entire array at once** instead of processing each element individually using loops.
+
+
+* Internally, NumPy executes these operations in **pre-compiled C code**, making them drastically faster than standard Python loops.
+
+##### Need for Vectorization
+
+* **Fast Execution:** Speeds up numerical calculations significantly compared to Python loops.
+
+
+* **Eliminates Loops:** Reduces or removes the need for `for` / `while` loops.
+
+
+* **Clean & Concise Code:** Makes code shorter, readable, and less error-prone.
+
+
+* **Better Performance:** Optimizes CPU and memory utilization on large datasets.
+
+
+
+##### Working Example (Without vs With Vectorization)
+
+**1. Without Vectorization (Using Python Loop):**
+
+```python
+a = [10, 20, 30]
+b = [1, 2, 3]
+result = []
+
+for i in range(3):
+    result.append(a[i] + b[i])
+
+print(result)
+
+```
+
+##### Output
+
+```text
+[11, 22, 33]
+
+```
+
+**2. With Vectorization (Using NumPy):**
+
+```python
+import numpy as np
+
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+
+print(a + b)
+
+```
+
+##### Output
+
+```text
+[11 22 33]
+
+```
+
+* Here, NumPy adds all corresponding elements directly without writing any loop.
+
+
+
+---
+
+#### 3. Broadcasting in NumPy
+
+* **Broadcasting** is a NumPy mechanism that allows arithmetic operations between **arrays of different shapes** without manually reshaping or copying data.
+
+
+* NumPy automatically **stretches (expands) the smaller array** virtually to match the shape of the larger array when their shapes are compatible.
+
+
+
+##### Need for Broadcasting
+
+* **Different-Sized Arrays:** Allows direct operations between arrays of unequal shapes (e.g., 2D matrix + 1D array, or array + scalar).
+
+
+* **Saves Memory:** Avoids creating duplicate copies of smaller arrays in memory.
+* **No Manual Resizing:** Eliminates repetitive code to manually match dimensions.
+
+
+* **Simpler Math:** Makes scaling, normalization, and bias-addition effortless.
+
+
+
+##### Working Examples of Broadcasting
+
+**Example 1: Adding a Scalar Value to a 1D Array**
+
+```python
+import numpy as np
+
+arr = np.array([10, 20, 30])
+print(arr + 5)
+
+```
+
+##### Output
+
+```text
+[15 25 35]
+
+```
+
+* Here, scalar `5` is automatically broadcast (`[5, 5, 5]`) and added to every element.
+
+
+
+**Example 2: Adding a 2D Array and a 1D Array**
+
+```python
+import numpy as np
+
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+b = np.array([10, 20, 30])
+
+print(a + b)
+
+```
+
+##### Output
+
+```text
+[[11 22 33]
+ [14 25 36]]
+
+```
+
+* Here, the 1D array `[10, 20, 30]` is automatically broadcast across **both rows** of the 2D array.
+
+
+
+---
+
+#### 4. Rules of Broadcasting
+
+When comparing dimensions of two arrays from **right to left**, two dimensions are compatible if:
+
+1. **They are equal** (e.g., `3` and `3`), **OR**
+2. **One of them is `1**` (e.g., `(2, 3)` and `(1, 3)` or `(3,)`).
+
+
+
+* *(If neither condition holds, NumPy raises a `ValueError: operands could not be broadcast together`.)*
+
+---
+
+#### 5. Difference Between Vectorization and Broadcasting
+
+| Feature | Vectorization | Broadcasting |
+| --- | --- | --- |
+| **Core Function** | Performs operations on **entire arrays at once**.
+
+ | Performs operations on **arrays of different shapes**.
+
+ |
+| **Main Benefit** | **Eliminates explicit loops** and boosts speed.
+
+ | **Avoids manual resizing** or copying of arrays.
+
+ |
+| **Shape Requirement** | Usually applied on **same-shape arrays**. | Works on **compatible different-shape arrays**.
+
+ |
+| **Example** | `a + b` (both shape `(3,)`)
+
+ | `arr + 5` (shape `(3,)` and scalar)
+
+ |
+
+---
+
+#### 6. Conclusion
+
+* **Vectorization** and **Broadcasting** are foundational pillars of NumPy performance.
+
+
+* **Vectorization** removes slow Python loops by executing array operations simultaneously, while **Broadcasting** enables seamless math across different-sized compatible arrays—making numerical computing fast, clean, and memory-efficient.
+
+---
+
+### Q4. Explain Joining and Splitting of NumPy Arrays with functions and suitable examples. (8 Marks)
+
+#### 1. Introduction
+
+* **NumPy** provides built-in functions to **combine** and **divide** arrays easily:
+* **Joining:** Combining **two or more arrays** into a single array.
+* **Splitting:** Dividing **one single array** into multiple smaller arrays.
+
+
+
+
+
+---
+
+#### 2. Joining Arrays in NumPy
+
+* **Joining** merges multiple arrays along an existing or new axis.
+
+
+* NumPy provides **four main functions** for joining arrays:
+
+##### 1. `np.concatenate()`
+
+* Joins two or more arrays along an **existing axis** (`axis=0` by default).
+
+
+
+```python
+import numpy as np
+
+a = np.array([10, 20, 30])
+b = np.array([40, 50, 60])
+
+result = np.concatenate((a, b))
+print(result)
+
+```
+
+##### Output
+
+```text
+[10 20 30 40 50 60]
+
+```
+
+##### 2. `np.stack()`
+
+* Joins arrays along a **new axis** (increases dimension by 1).
+
+
+
+```python
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+result = np.stack((a, b))
+print(result)
+
+```
+
+##### Output
+
+```text
+[[1 2 3]
+ [4 5 6]]
+
+```
+
+##### 3. `np.hstack()` (Horizontal Stack)
+
+* Joins arrays **horizontally (column-wise)**.
+
+
+
+```python
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+result = np.hstack((a, b))
+print(result)
+
+```
+
+##### Output
+
+```text
+[1 2 3 4 5 6]
+
+```
+
+##### 4. `np.vstack()` (Vertical Stack)
+
+* Joins arrays **vertically (row-wise)**.
+
+
+
+```python
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+result = np.vstack((a, b))
+print(result)
+
+```
+
+##### Output
+
+```text
+[[1 2 3]
+ [4 5 6]]
+
+```
+
+---
+
+#### 3. Splitting Arrays in NumPy
+
+* **Splitting** is the reverse of joining—it breaks one array into multiple sub-arrays.
+
+
+* NumPy provides **three main functions** for splitting arrays:
+
+##### 1. `np.split()` (or `np.array_split()`)
+
+* Divides an array into **equal-sized parts** (`np.array_split()` also handles unequal sizes without error).
+
+
+
+```python
+arr = np.array([10, 20, 30, 40, 50, 60])
+
+result = np.split(arr, 3)
+print(result)
+
+```
+
+##### Output
+
+```text
+[array([10, 20]), array([30, 40]), array([50, 60])]
+
+```
+
+##### 2. `np.hsplit()` (Horizontal Split)
+
+* Splits a 2D array **horizontally (column-wise)**.
+
+
+
+```python
+arr = np.array([[1, 2, 3, 4],
+                [5, 6, 7, 8]])
+
+result = np.hsplit(arr, 2)
+print(result)
+
+```
+
+##### Output
+
+```text
+[array([[1, 2],
+        [5, 6]]), array([[3, 4],
+        [7, 8]])]
+
+```
+
+##### 3. `np.vsplit()` (Vertical Split)
+
+* Splits a 2D array **vertically (row-wise)**.
+
+
+
+```python
+arr = np.array([[1, 2],
+                [3, 4],
+                [5, 6],
+                [7, 8]])
+
+result = np.vsplit(arr, 2)
+print(result)
+
+```
+
+##### Output
+
+```text
+[array([[1, 2],
+        [3, 4]]), array([[5, 6],
+        [7, 8]])]
+
+```
+
+---
+
+#### 4. Difference Between Joining and Splitting
+
+| Feature | Joining | Splitting |
+| --- | --- | --- |
+| **Operation** | **Combines multiple arrays** into one | **Divides one array** into smaller arrays |
+| **Output** | Creates a **single combined array** | Creates a **list of multiple smaller arrays** |
+| **Main Functions** | `concatenate()`, `stack()`, `hstack()`, `vstack()` | `split()`, `hsplit()`, `vsplit()` |
+
+---
+
+#### 5. Advantages
+
+* **Easy Array Management:** Simplifies restructuring and organizing array data.
+* **Dataset Merging:** Helps combine multiple datasets into one unified array.
+* **Batch Processing:** Divides large datasets into smaller parts for faster analysis.
+
+
+
+---
+
+#### 6. Conclusion
+
+* **Joining** and **splitting** are essential data manipulation operations in NumPy.
+* **Joining** merges multiple arrays into one using functions like **`concatenate()`**, **`stack()`**, **`hstack()`**, and **`vstack()`**, while **splitting** divides an array into smaller sub-arrays using **`split()`**, **`hsplit()`**, and **`vsplit()`**, making array handling easy and efficient.
+
+---
+
+### Q5. Explain Reshaping and Flattening in NumPy with a program showing 1D, 2D, and 3D examples. (8 Marks)
+
+#### 1. Introduction
+
+* **NumPy** allows changing the dimensions (shape) of an existing array without altering its underlying data values.
+* **Two Key Shape Operations:**
+1. **Reshaping (`.reshape()`):** Converts an array from one shape/dimension to another (e.g., 1D $\rightarrow$ 2D or 3D).
+2. **Flattening (`.flatten()` / `.ravel()`):** Converts any multi-dimensional array (2D or 3D) back into a **single 1D array**.
+
+
+
+---
+
+#### 2. Reshaping a NumPy Array (`.reshape()`)
+
+* **`.reshape(new_shape)`** changes the rows, columns, or depth of an array **without changing its elements**.
+* **Golden Rule:** Total number of elements before and after reshaping **must remain equal** (e.g., 12 elements can become `(3, 4)`, `(4, 3)`, or `(2, 2, 3)`).
+* **Using `-1` (Auto-Dimension):** Passing `-1` tells NumPy to automatically calculate that dimension size.
+
+##### Syntax
+
+```python
+array.reshape(dim1, dim2, ...)
+
+```
+
+##### Example 1: 1D to 2D Array
+
+```python
+import numpy as np
+
+# 1D array with 6 elements
+arr_1d = np.array([1, 2, 3, 4, 5, 6])
+
+# Reshape 1D -> 2D (2 rows, 3 columns)
+arr_2d = arr_1d.reshape(2, 3)
+
+print("2D Array:\n", arr_2d)
+
+```
+
+##### Output
+
+```text
+2D Array:
+ [[1 2 3]
+  [4 5 6]]
+
+```
+
+##### Example 2: 1D to 3D Array
+
+```python
+# 1D array with 8 elements
+arr = np.array([10, 20, 30, 40, 50, 60, 70, 80])
+
+# Reshape 1D -> 3D (2 blocks, 2 rows, 2 columns)
+arr_3d = arr.reshape(2, 2, 2)
+
+print("3D Array:\n", arr_3d)
+
+```
+
+##### Output
+
+```text
+3D Array:
+ [[[10 20]
+   [30 40]]
+
+  [[50 60]
+   [70 80]]]
+
+```
+
+---
+
+#### 3. Flattening a NumPy Array (`.flatten()` & `.ravel()`)
+
+* **Flattening** collapses a multi-dimensional array (2D, 3D, or N-D) into a **1D flat array**.
+* **Two Methods in NumPy:**
+1. **`.flatten()`**: Always returns a **new independent copy** in memory (changes to flattened array do **not** affect the original).
+2. **`.ravel()`**: Returns a **memory view** whenever possible (faster, but modifying it can change the original array).
+
+
+
+##### Syntax
+
+```python
+array.flatten()
+array.ravel()
+
+```
+
+##### Example: 2D and 3D to 1D Array
+
+```python
+import numpy as np
+
+# 2D Array
+arr_2d = np.array([[1, 2, 3],
+                   [4, 5, 6]])
+flat_from_2d = arr_2d.flatten()
+print("Flattened 2D:", flat_from_2d)
+
+# 3D Array
+arr_3d = np.array([[[1, 2], [3, 4]],
+                   [[5, 6], [7, 8]]])
+flat_from_3d = arr_3d.flatten()
+print("Flattened 3D:", flat_from_3d)
+
+```
+
+##### Output
+
+```text
+Flattened 2D: [1 2 3 4 5 6]
+Flattened 3D: [1 2 3 4 5 6 7 8]
+
+```
+
+---
+
+#### 4. Complete Combined Python Program (1D $\rightarrow$ 2D $\rightarrow$ 3D $\rightarrow$ 1D)
+
+```python
+import numpy as np
+
+# Step 1: Create 1D Array (12 elements)
+arr1d = np.arange(1, 13)
+print("1D Array:", arr1d)
+
+# Step 2: Reshape 1D to 2D (3x4)
+arr2d = arr1d.reshape(3, 4)
+print("\n2D Array (3x4):\n", arr2d)
+
+# Step 3: Reshape 1D to 3D (2x2x3)
+arr3d = arr1d.reshape(2, 2, 3)
+print("\n3D Array (2x2x3):\n", arr3d)
+
+# Step 4: Flatten 3D back to 1D
+flat_arr = arr3d.flatten()
+print("\nFlattened back to 1D:", flat_arr)
+
+```
+
+---
+
+#### 5. Difference Between Reshaping and Flattening
+
+| Feature | Reshaping (`.reshape()`) | Flattening (`.flatten()`) |
+| --- | --- | --- |
+| **Purpose** | Converts array into **any valid target shape** (`2D`, `3D`, etc.) | Converts multi-dimensional array strictly into **1D** |
+| **Argument Needed** | Requires target dimensions (e.g., `.reshape(2, 3)`) | Takes **no shape arguments** (`.flatten()`) |
+| **Memory Behavior** | Usually returns a **view** (shares memory) | Always returns a **new copy** in memory |
+| **Example** | `arr.reshape(2, 3)` | `arr.flatten()` |
+
+---
+
+#### 6. Conclusion
+
+* **Reshaping (`.reshape()`)** restructures 1D arrays into **2D matrices or 3D tensors** for mathematical modeling, while **Flattening (`.flatten()`)** collapses multi-dimensional arrays back into **1D vectors**—essential for feeding data into Machine Learning algorithms.
+
+---
+
+
+
+
+## UNIT 4 Pandas
 
 ### Q1. Define Pandas DataFrame and explain how to create it with suitable examples. (8 Marks)
 
