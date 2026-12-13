@@ -4,20 +4,129 @@
 ## pyqs
 ### Unit I: 8085, 8088 & Computer Architecture
 
-1. ⭐ **Compare 8085 and 8088 microprocessors.**  
+==yellow: 1. ⭐ **Compare 8085 and 8088 microprocessors.** ==  
     **3 papers:** Apr–May 2025, Nov–Dec 2025, Apr–May 2026.
     
-3. ⭐ **Differentiate Harvard architecture and Princeton/Von Neumann architecture. Explain with a diagram.**  
+2. ⭐ **Differentiate Harvard architecture and Princeton/Von Neumann architecture. Explain with a diagram.**  
     **3 papers:** Apr–May 2025, Nov–Dec 2025, Apr–May 2026.
     
-4. **Draw and explain the internal architecture/block diagram of the 8085 microprocessor.**  
+3. **Draw and explain the internal architecture/block diagram of the 8085 microprocessor.**  
     **2 papers:** Apr–May 2025, Nov–Dec 2025.
     
-5. **Draw and explain a general microprocessor-based system with a suitable application.**  
+4. **Draw and explain a general microprocessor-based system with a suitable application.**  
     **2 papers:** Nov–Dec 2025, Apr–May 2026.
+    
+**Introduction**
+
+* **Microprocessor-Based System:** A complete digital computer system built around a **Microprocessor (CPU)** connected to **Memory** and **Input/Output (I/O) devices** via a **System Bus**.
+* **Working:** It takes input from external devices, processes data using stored programs in memory, and sends results to output devices.
+
+---
+
+**Block Diagram of a General Microprocessor-Based System**
+
+```text
+  ┌───────────────┐       ┌─────────────────────────┐       ┌────────────────┐
+  │  INPUT UNIT   │──────►│     MICROPROCESSOR      │──────►│  OUTPUT UNIT   │
+  │(Keyboard,ADC) │       │     (ALU + CU + Regs)   │       │(Display, Motor)│
+  └───────────────┘       └────────────▲────────────┘       └────────────────┘
+                                       │
+             ┌─────────────────────────┼─────────────────────────┐
+             │          SYSTEM BUS (Address, Data, Control)      │
+             ▼                                                   ▼
+  ┌─────────────────────┐                             ┌─────────────────────┐
+  │    ROM (Program)    │                             │     RAM (Data)      │
+  └─────────────────────┘                             └─────────────────────┘
+
+```
+
+---
+
+**1. Main Components (Point-Wise)**
+
+* **Microprocessor (CPU):**
+* Acts as the **brain** of the system (e.g., Intel 8085, 8086).
+* Fetches instructions from memory, decodes them, and executes arithmetic/logic operations using **ALU, Control Unit (CU), and Registers**.
+
+
+* **Memory Unit:**
+* **ROM (Read-Only Memory):** Non-volatile memory that permanently stores the system boot program and firmware.
+* **RAM (Random Access Memory):** Volatile temporary memory used to store user data, variables, and intermediate results during execution.
+
+
+* **Input Unit:**
+* Converts real-world human or physical signals into binary form (`0s` and `1s`) for the CPU.
+* Examples: Keyboard, switches, temperature sensors, and **ADC (Analog-to-Digital Converter)**.
+
+
+* **Output Unit:**
+* Converts processed binary results from the CPU into human-readable or physical actions.
+* Examples: LEDs, LCD display, printers, relays, and **DAC (Digital-to-Analog Converter)**.
+
+
+* **System Bus (Communication Lines):**
+* **Address Bus (Unidirectional):** Carries memory or I/O addresses from the CPU to select a specific location.
+* **Data Bus (Bidirectional):** Transfers actual binary data between CPU, memory, and I/O devices.
+* **Control Bus:** Carries timing and control signals (`RD`, `WR`, `CLOCK`, `RESET`) to coordinate read/write operations.
+
+
+
+---
+
+**2. Suitable Application: Automatic Temperature Controller**
+
+* **Input:** A **Temperature Sensor (LM35)** measures room temperature and sends an analog signal to an **ADC**, which converts it into digital data for the microprocessor.
+* **Processing:** The **Microprocessor** compares the current temperature with a preset threshold stored in **ROM/RAM**.
+* **Output:**
+* If temperature > threshold: CPU sends a signal to turn **ON the Cooling Fan/AC**.
+* If temperature < threshold: CPU turns **OFF the Fan/AC** and displays the current temperature on an **LCD screen**.
+
+
+
+A microprocessor-based system integrates a CPU, ROM/RAM, I/O devices, and system buses to sense, process, and control real-world tasks automatically.
+
+
+
     
 6. **Explain microprocessor pin functions or pin diagram, such as 8085 control pins or the 8088 pin diagram.**  
     **2 papers:** Apr–May 2025, Apr–May 2026.
+   <img width="1192" height="623" alt="image" src="https://github.com/user-attachments/assets/429d3ec5-2a48-4ff5-91a8-380c536bcb0e" />
+Bilkul bhai, ekdam simple Hinglish mein samajh le—turant yaad ho jayega!
+
+**8085 ke 40 Pins ko bas 5 chhote groups mein yaad rakh:**
+
+**1. Control & Status Pins (Sabse Important)**
+
+* **`ALE` (Address Latch Enable):** Jab `ALE = 1` hota hai, toh `AD0–AD7` pins par **Address** jaata hai; jab `ALE = 0` hota hai, toh **Data** jaata hai.
+* **`RD` (Read):** `0` hone par CPU memory ya I/O se data **padhta (read)** hai.
+* **`WR` (Write):** `0` hone par CPU memory ya I/O mein data **likhta (write)** hai.
+* **`IO/M`:** Batata hai kaam kahan ho raha hai—`0` matlab **Memory**, `1` matlab **I/O device**.
+* **`S0, S1`:** CPU abhi kya kar raha hai (Read, Write, ya Fetch) uska status dikhate hain.
+* **`READY`:** Agar koi device slow hai, toh `READY = 0` karke CPU ko thoda **wait** karata hai.
+
+**2. Address & Data Bus Pins**
+
+* **`A8 – A15` (8 pins):** Sirf **upper address** le jaane ke liye (one-way).
+* **`AD0 – AD7` (8 pins):** Double-duty pins—pehle **lower address** (`A0–A7`) le jaate hain, phir **data** (`D0–D7`) le jaate hain.
+
+**3. Power & Clock Pins**
+
+* **`VCC` (+5V) & `VSS` (Ground):** Processor ko bijli dene ke liye.
+* **`X1, X2`:** Crystal lagane ke liye jo processor ko speed (clock) deta hai.
+* **`CLK OUT`:** Baaki chips ko processor ki speed se sync karne ke liye.
+* **`RESET IN` & `RESET OUT`:** System ko restart/reset (`0000H` par laane) ke liye.
+
+**4. Interrupt & DMA Pins**
+
+* **Interrupts (`TRAP, RST 7.5, 6.5, 5.5, INTR`):** Emergency signals—koi bahari device CPU ka kaam rok kar apna urgent kaam karwata hai (`TRAP` sabse urgent hota hai).
+* **`INTA`:** CPU bolta hai "haan bhai, tera interrupt sun liya".
+* **`HOLD` & `HLDA` (DMA):** Jab koi device direct memory use karna chahta hai (`HOLD`), toh CPU bus chhod kar permission deta hai (`HLDA`).
+
+**5. Serial I/O Pins**
+
+* **`SID`:** Ek-ek bit karke serial data **andar** lene ke liye.
+* **`SOD`:** Ek-ek bit karke serial data **bahar** bhejne ke liye.
+
  ---
 
  ### UNIT II: 8086 Architecture and Instruction Set
