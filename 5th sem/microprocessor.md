@@ -88,6 +88,8 @@
 | **7** | **Memory Utilization** | Flexible (shared space) | Fixed partition (can waste space) |
 | **8** | **Applications** | Desktops, laptops (8085, 8086) | Microcontrollers (8051, AVR), DSPs |
 
+<img width="635" height="248" alt="image" src="https://github.com/user-attachments/assets/403e348f-65fd-4b2f-859c-58829fe34f85" />
+
 ---
 
 ### Question 3: Draw and explain the internal architecture/block diagram of the 8085 microprocessor. [8 Marks]
@@ -98,29 +100,8 @@
 
 **Internal Block Diagram of 8085**
 
-```text
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │                      8-BIT INTERNAL DATA BUS                        │
-  └───▲──────────▲───────────▲──────────────▲─────────────▲─────────▲───┘
-      │          │           │              │             │         │
-      ▼          ▼           ▼              ▼             ▼         ▼
-  ┌───────┐  ┌───────┐  ┌─────────┐  ┌─────────────┐  ┌───────┐ ┌───────┐
-  │  ACC  │  │ TEMP  │  │  FLAG   │  │ INSTRUCTION │  │  B, C │ │  W, Z │
-  │  (A)  │  │  REG  │  │  REG    │  │  REGISTER   │  │  D, E │ │ (Temp)│
-  └───┬───┘  └───┬───┘  └────▲────┘  └──────┬──────┘  │  H, L │ └───────┘
-      │          │           │              ▼         │  SP   │
-      ▼          ▼           │       ┌─────────────┐  │  PC   │
-  ┌───────────────────┐      │       │ INSTRUCTION │  └───┬───┘
-  │        ALU        │──────┘       │   DECODER   │      │
-  └───────────────────┘              └──────┬──────┘      ▼
-                                            ▼       ┌───────────┐
-  ┌───────────────────┐              ┌─────────────┐│ ADDR/DATA │
-  │ INTERRUPT CONTROL │◄────────────►│  TIMING &   ││  BUFFERS  │
-  ├───────────────────┤              │   CONTROL   │└─────┬─────┘
-  │ SERIAL I/O CONTROL│◄────────────►│    UNIT     │      ▼
-  └───────────────────┘              └─────────────┘ [A15-A8, AD7-AD0]
+<img width="321" height="383" alt="image" src="https://github.com/user-attachments/assets/ffa261fb-9e54-49e2-a825-c7aaa9c25dd5" />
 
-```
 
 **Functional Blocks of 8085**
 
@@ -149,20 +130,8 @@
 
 **Block Diagram**
 
-```text
-  ┌───────────────┐       ┌─────────────────────────┐       ┌────────────────┐
-  │  INPUT UNIT   │──────►│     MICROPROCESSOR      │──────►│  OUTPUT UNIT   │
-  │(Keyboard,ADC) │       │     (ALU + CU + Regs)   │       │(Display, Motor)│
-  └───────────────┘       └────────────▲────────────┘       └────────────────┘
-                                       │
-             ┌─────────────────────────┼─────────────────────────┐
-             │          SYSTEM BUS (Address, Data, Control)      │
-             ▼                                                   ▼
-  ┌─────────────────────┐                             ┌─────────────────────┐
-  │    ROM (Program)    │                             │     RAM (Data)      │
-  └─────────────────────┘                             └─────────────────────┘
+<img width="892" height="402" alt="image" src="https://github.com/user-attachments/assets/6a048847-7c92-45cd-ae56-76b74271c4f2" />
 
-```
 
 **Main Components**
 
@@ -197,31 +166,8 @@
 
 **Pin Diagram of Intel 8085 (40-Pin DIP)**
 
-```text
-                ┌─────── U ───────┐
-         X1  ──►│ 1            40 │◄── VCC (+5V)
-         X2  ──►│ 2            39 │──► HOLD
-  RESET OUT  ◄──│ 3            38 │◄── HLDA
-        SOD  ◄──│ 4            37 │──► CLK (OUT)
-        SID  ──►│ 5            36 │◄── RESET IN
-       TRAP  ──►│ 6            35 │◄── READY
-    RST 7.5  ──►│ 7            34 │──► IO/M
-    RST 6.5  ──►│ 8            33 │──► S1
-    RST 5.5  ──►│ 9            32 │──► RD
-       INTR  ──►│ 10   8085    31 │──► WR
-       INTA  ◄──│ 11           30 │──► ALE
-        AD0 ◄──►│ 12           29 │──► S0
-        AD1 ◄──►│ 13           28 │──► A15
-        AD2 ◄──►│ 14           27 │──► A14
-        AD3 ◄──►│ 15           26 │──► A13
-        AD4 ◄──►│ 16           25 │──► A12
-        AD5 ◄──►│ 17           24 │──► A11
-        AD6 ◄──►│ 18           23 │──► A10
-        AD7 ◄──►│ 19           22 │──► A9
-        VSS  ──►│ 20           21 │──► A8
-                └─────────────────┘
+<img width="516" height="657" alt="image" src="https://github.com/user-attachments/assets/0cc72f4d-12bf-4148-a6b4-566d33cd669a" />
 
-```
 
 **Pin Functions (Group-Wise)**
 
@@ -266,28 +212,8 @@
 * Intel 8086 is a ==yellow: 16-bit microprocessor == with a ==yellow: 16-bit data bus ==, ==yellow: 20-bit address bus == (==yellow: 1 MB == memory), divided into ==yellow: BIU == and ==yellow: EU ==.
 
 **Block Diagram of 8086**
+<img width="938" height="692" alt="image" src="https://github.com/user-attachments/assets/a9034727-ef62-4c21-ade8-171d9ac0816b" />
 
-```text
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │                      BUS INTERFACE UNIT (BIU)                       │
-  │   [ CS ]   [ DS ]   [ SS ]   [ ES ]   [ IP ] ──► [ 20-BIT ADDER ]   │
-  │                                                         │           │
-  │   [ EXTERNAL BUS CONTROL ] ◄────────────────────────────┘           │
-  │              │                                                      │
-  │              ▼                                                      │
-  │   [ 6-BYTE INSTRUCTION PREFETCH QUEUE (FIFO) ]                      │
-  └──────────────┼──────────────────────────────────────────────────────┘
-                 ▼
-  ┌──────────────┼──────────────────────────────────────────────────────┐
-  │              ▼          EXECUTION UNIT (EU)                         │
-  │   [ INSTRUCTION DECODER ] ──► [ CONTROL SYSTEM ]                    │
-  │                                       │                             │
-  │   [ GENERAL REGISTERS: AX, BX, CX, DX, SP, BP, SI, DI ]             │
-  │              │                        ▼                             │
-  │              └──────────────► [ 16-BIT ALU ] ◄──► [ FLAG REGISTER ] │
-  └─────────────────────────────────────────────────────────────────────┘
-
-```
 
 **1. Bus Interface Unit (BIU)**
 
@@ -482,27 +408,8 @@ $$\text{Physical Address (20-bit)} = (\text{Segment Register} \times 10\text{H})
 
 **Timing Diagram: 8086 Minimum-Mode Memory Read Cycle**
 
-```text
-  CLK     ──┐  ┌──┐  ┌──┐  ┌──┐  ┌──┐
-            └──┘  └──┘  └──┘  └──┘  └──
-            │ T1  │ T2  │ T3  │ T4  │
+<img width="915" height="578" alt="image" src="https://github.com/user-attachments/assets/f916deaf-02c2-4983-83ab-fa46d7992ad7" />
 
-  ALE     ──┐     ┌────────────────────
-            └─────┘
-  A19-A16 ──┬─────────────────┬────────
-            │  Valid Address  │ Status
-  AD15-AD0──┼─────┼───────────┼────┬───
-            │Addr │   Float   │Data│
-  M/IO    ──┼─────────────────┼────────
-            │  1 (Memory)     │
-  RD      ────────┐           ┌────────
-                  └───────────┘ (Active Low)
-  DT/R    ──┐                 ┌────────
-            └─────────────────┘ (0 = Receive)
-  DEN     ────────┐           ┌────────
-                  └───────────┘ (Active Low)
-
-```
 
 **Clock-by-Clock Explanation (Read Cycle)**
 
@@ -919,32 +826,8 @@ $$\text{Physical Address} = (\text{Segment} \times 10\text{H}) + \text{Offset}$$
 * Intel 80386 is a ==yellow: 32-bit microprocessor == with a ==yellow: 32-bit data bus == and ==yellow: 32-bit address bus ==, addressing ==yellow: 4 GB == physical memory and ==yellow: 64 TB == virtual memory using ==yellow: 6 parallel functional units ==.
 
 **Block Diagram of 80386**
+<img width="1208" height="607" alt="image" src="https://github.com/user-attachments/assets/b6c24b5e-dba9-466c-9962-500b1d688844" />
 
-```text
-  ┌─────────────────────────────────────────────────────────────────┐
-  │                       BUS INTERFACE UNIT (BIU)                  │
-  │               (32-bit Data Bus & 32-bit Address Bus)            │
-  └──────────────┬──────────────────────────────────▲───────────────┘
-                 │ (Code Bytes)                     │ (Physical Addr)
-                 ▼                                  │
-  ┌─────────────────────────────┐    ┌──────────────────────────────┐
-  │    CODE PREFETCH UNIT       │    │     PAGING UNIT (PU)         │
-  │   (16-Byte Prefetch Queue)  │    │  (Linear ──► Physical Addr)  │
-  └──────────────┬──────────────┘    └──────────────▲───────────────┘
-                 │                                  │ (Linear Addr)
-                 ▼                                  │
-  ┌─────────────────────────────┐    ┌──────────────────────────────┐
-  │   INSTRUCTION DECODE UNIT   │    │   SEGMENTATION UNIT (SU)     │
-  │   (3-Decoded Inst. Queue)   │    │ (Logical ──► Linear Addr)    │
-  └──────────────┬──────────────┘    └──────────────▲───────────────┘
-                 │                                  │
-                 ▼                                  │
-  ┌─────────────────────────────────────────────────┴───────────────┐
-  │                       EXECUTION UNIT (EU)                       │
-  │     [ Control Unit ]   [ 32-bit ALU ]   [ 32-bit Registers ]    │
-  └─────────────────────────────────────────────────────────────────┘
-
-```
 
 **Six Functional Units**
 
