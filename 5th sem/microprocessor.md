@@ -352,50 +352,93 @@ $$\text{Physical Address (20-bit)} = (\text{Segment Register} \times 10\text{H})
 
 ### Question 1: Explain 8086 interrupts, interrupt types, and the Interrupt Vector Table (IVT). Describe the interrupt procedure. [8 Marks]
 
-**1. What is an Interrupt?**
+**1. What is an Interrupt in 8086?**
 
-* An ==yellow: interrupt == is a signal that temporarily halts the main program execution so the CPU can execute a special subroutine called an ==yellow: Interrupt Service Routine (ISR) ==.
+* **Definition:** An **interrupt** is a hardware signal or software instruction that temporarily pauses the execution of the main program so the microprocessor can execute a special subroutine called an **Interrupt Service Routine (ISR)** or Interrupt Handler.
+* **Return to Main Program:** After executing the ISR, the processor automatically returns to the exact instruction in the main program where it was interrupted.
+* **Total Interrupts:** Intel 8086 supports **256 vectored interrupts**, numbered from **`INT 00H` to `INT FFH**` (`Type 0` to `Type 255`).
 
-**2. Types of 8086 Interrupts (256 Total: `INT 00H` to `INT FFH`)**
+---
 
-* **Hardware Interrupts (External):** Triggered via external pins:
-* ==yellow: `NMI` (Non-Maskable Interrupt) ==: Edge-triggered, cannot be disabled by software, fixed at ==yellow: Type 2 ==.
-* ==yellow: `INTR` (Maskable Interrupt) ==: Level-triggered, can be enabled/disabled using `STI`/`CLI` (`IF` flag).
+**2. Classification / Types of 8086 Interrupts**
 
+**A. Hardware Interrupts (External Interrupts)**
+Triggered by external peripheral devices via two dedicated hardware pins:
 
-* **Software Interrupts (Internal):** Triggered by instructions in code (`INT n`, where `n = 00H` to `FFH`), e.g., `INT 21H` (DOS interrupt).
-* **Dedicated / Predefined Interrupts (`Type 0 – Type 4`):**
-* `Type 0`: Divide by Zero (`DIV` overflow)
-* `Type 1`: Single Step (`TF = 1` for debugging)
-* `Type 2`: Non-Maskable Interrupt (`NMI`)
-* `Type 3`: Breakpoint (`INT 3`)
-* `Type 4`: Overflow (`INTO` when `OF = 1`)
+* **`NMI` (Non-Maskable Interrupt – Pin 17):**
+* Edge-triggered (low-to-high transition), **cannot be disabled** by software (`CLI` has no effect).
+* Highest-priority external interrupt, fixed internally as a **Type 2** interrupt (used for critical emergencies like power failure or memory parity errors).
 
 
+* **`INTR` (Maskable Interrupt Request – Pin 18):**
+* Level-triggered, general-purpose interrupt that **can be enabled or disabled** using the **Interrupt Flag (`IF`)** via `STI` (`IF = 1`) and `CLI` (`IF = 0`).
+* When `INTR` occurs, the CPU sends **`INTA`** (Interrupt Acknowledge) twice to read the 8-bit interrupt type number (`00H–FFH`) from an external controller (like Intel 8259 PIC).
+
+
+
+**B. Software Interrupts (Internal / Instruction-Triggered)**
+
+* Triggered directly by executing the **`INT n`** instruction inside a program (where `n` is any type from `00H` to `FFH`), such as `INT 21H` (DOS system calls) or `INT 10H` (BIOS video services).
+* Software interrupts are non-maskable and execute faster because no external `INTA` bus cycles are needed.
+
+**C. Dedicated / Predefined Interrupts (`Type 0` to `Type 4`)**
+Intel reserves the first **5 interrupt types (`Type 0 – Type 4`)** for specific internal CPU conditions and hardware pins, while **`Type 5 – Type 31`** are reserved by Intel for future processors, and **`Type 32 – Type 255`** are user-defined:
+
+| Interrupt Type | Name / Trigger Source | Description |
+| --- | --- | --- |
+| **Type 0 (`INT 0`)** | **Divide Error** | Triggered automatically when division by zero occurs or quotient overflows `AL`/`AX`. |
+| **Type 1 (`INT 1`)** | **Single Step** | Triggered after every instruction when Trap Flag **`TF = 1`** (used for program debugging). |
+| **Type 2 (`INT 2`)** | **`NMI` Pin** | Non-maskable hardware interrupt for emergency events. |
+| **Type 3 (`INT 3`)** | **Breakpoint** | 1-byte instruction (`CCH`) inserted by debuggers to halt execution at a specific point. |
+| **Type 4 (`INT 4`)** | **Overflow (`INTO`)** | Triggered by `INTO` instruction if the Overflow Flag **`OF = 1`** after signed arithmetic. |
+
+---
 
 **3. Interrupt Vector Table (IVT)**
 
-* **Location & Size:** Located in the first ==yellow: 1 KB == of RAM (`00000H` to `003FFH`).
-* **Structure:** Stores ==yellow: 256 interrupt vectors ==, each occupying ==yellow: 4 bytes == (2 bytes for ==yellow: `IP` offset == + 2 bytes for ==yellow: `CS` base ==).
-* **Address Formula:** $\text{IVT Starting Address} = \text{Interrupt Type } (n) \times 4$.
+* **Location & Size:** Stored in the first **1 KB** of physical memory from **`00000H` to `003FFH**`.
+* **Structure:** Holds **256 interrupt vectors** (`Type 0` to `Type 255`). Each vector occupies **4 bytes**:
+* **Lower 2 bytes:** Starting **16-bit Offset (`IP`)** of the ISR.
+* **Upper 2 bytes:** Starting **16-bit Code Segment (`CS`)** base address of the ISR.
+
+
+* **Vector Address Formula:**
+
+$$\text{IVT Starting Address} = \text{Interrupt Type } (n) \times 4$$
+
+
+
+*(Example: For `INT 21H` ($33_{10}$), IVT address = $33 \times 4 = 132_{10} =$ **`00084H` to `00087H**`).*
 
 ```text
   Memory Address        IVT Entry (4 Bytes per Interrupt Type)
-  00000H – 00003H  ──►  Type 0 (Divide by Zero)  [ IP (2B) | CS (2B) ]
-  00004H – 00007H  ──►  Type 1 (Single Step)     [ IP (2B) | CS (2B) ]
-  00008H – 0000BH  ──►  Type 2 (NMI)             [ IP (2B) | CS (2B) ]
+  00000H – 00003H  ──►  Type 0 (Divide Error)   [ IP Low | IP High | CS Low | CS High ]
+  00004H – 00007H  ──►  Type 1 (Single Step)    [ IP Low | IP High | CS Low | CS High ]
+  00008H – 0000BH  ──►  Type 2 (NMI)            [ IP Low | IP High | CS Low | CS High ]
+  0000CH – 0000FH  ──►  Type 3 (Breakpoint)     [ IP Low | IP High | CS Low | CS High ]
+  00010H – 00013H  ──►  Type 4 (Overflow)       [ IP Low | IP High | CS Low | CS High ]
         ...                        ...
-  003FCH – 003FFH  ──►  Type 255 (User Defined)  [ IP (2B) | CS (2B) ]
+  003FCH – 003FFH  ──►  Type 255 (User Defined) [ IP Low | IP High | CS Low | CS High ]
 
 ```
 
-**4. Step-by-Step Interrupt Procedure**
+---
 
-1. CPU finishes the current instruction and pushes the ==yellow: Flag Register == onto the Stack.
-2. Clears ==yellow: `IF = 0` == (disables further `INTR`) and ==yellow: `TF = 0` ==.
-3. Pushes current ==yellow: `CS` == and ==yellow: `IP` == (return address) onto the Stack.
-4. Multiplies interrupt type $n \times 4$ to fetch the new `IP` and `CS` of the ==yellow: ISR == from the IVT.
-5. Executes the ISR; at the end, ==yellow: `IRET` == pops `IP`, `CS`, and `Flags` back from the Stack to resume the main program.
+**4. Step-by-Step Interrupt Execution Procedure**
+Whenever an interrupt of type $n$ occurs, the 8086 performs the following sequence automatically:
+
+1. **Complete Current Instruction:** The CPU finishes executing the ongoing instruction.
+2. **Save Flag Register:** Decrements `SP` by 2 (`SP ← SP - 2`) and pushes the **16-bit Flag Register** onto the Stack.
+3. **Clear `IF` and `TF`:** Resets the Interrupt Flag (**`IF = 0`**) to disable further maskable `INTR` interrupts and resets the Trap Flag (**`TF = 0`**) to disable single-stepping inside the ISR.
+4. **Save Return Address (`CS` & `IP`):**
+* Decrements `SP` by 2 and pushes the current **`CS`** onto the Stack.
+* Decrements `SP` by 2 and pushes the current **`IP`** (address of the next instruction) onto the Stack.
+
+
+5. **Fetch ISR Address from IVT:** Multiplies interrupt type $n \times 4$ to locate the 4-byte entry in the IVT, loading the first 2 bytes into **`IP`** and the next 2 bytes into **`CS`**.
+6. **Execute ISR & Return (`IRET`):** The CPU executes the ISR at `[CS:IP]`. At the end of the ISR, the **`IRET`** (Interrupt Return) instruction pops `IP`, `CS`, and the `Flag Register` back from the Stack (`SP ← SP + 6`), resuming the main program seamlessly.
+
+The 8086 interrupt system uses 256 vectored interrupts mapped through a 1 KB Interrupt Vector Table (`00000H–003FFH`) and relies on the Stack to save and restore processor state (`Flags, CS, IP`) during ISR execution.
 
 ---
 
@@ -535,10 +578,15 @@ END START
 
 ### Question 1: Define DMA and explain its basic operation with a diagram. [8 Marks]
 
+**Q. Define DMA and explain its basic operation with a diagram. [8 Marks]**
+
 **1. Definition of DMA (Direct Memory Access)**
 
-* ==yellow: DMA == is a high-speed data transfer technique that allows an external I/O peripheral to transfer bulk data ==yellow: directly to or from Main Memory (RAM) == without continuous intervention of the CPU.
-* Managed by a dedicated hardware chip called the ==yellow: DMA Controller == (e.g., Intel ==yellow: 8237 / 8257 ==).
+* **DMA (Direct Memory Access)** is a high-speed data transfer technique that allows an external I/O peripheral (like a hard disk, sound card, or ADC) to transfer bulk data **directly to or from Main Memory (RAM)** without continuous intervention from the CPU.
+* **Why Needed:** In normal programmed I/O, every byte passes through the CPU (`I/O -> CPU -> RAM`), which wastes CPU clock cycles. DMA bypasses the CPU during data transfer, making bulk transfers **10x to 100x faster**.
+* **DMA Controller:** This process is managed by a dedicated hardware chip called the **DMA Controller** (e.g., Intel **8237** or **8257**), which temporarily takes control of the system buses.
+
+---
 
 **2. Block Diagram of DMA Operation**
 
@@ -560,72 +608,149 @@ END START
 
 ```
 
-**3. Step-by-Step DMA Operation**
+---
 
-1. **DMA Request (`DREQ`):** When an I/O device wants to transfer data, it sends a ==yellow: `DREQ` == signal to the DMA Controller.
-2. **Bus Request (`HOLD`):** The DMA Controller sends a ==yellow: `HOLD` == signal to the CPU requesting control of the system buses.
-3. **Hold Acknowledge (`HLDA`):** CPU completes its current bus cycle, puts its Address, Data, and Control buses into ==yellow: high-impedance (tri-state) == mode, and sends ==yellow: `HLDA = 1` == to the DMA Controller.
-4. **DMA Acknowledge (`DACK`) & Transfer:** The DMA Controller becomes the ==yellow: Bus Master ==, sends ==yellow: `DACK` == to the I/O device, generates memory addresses and `MEMR/MEMW` signals, and transfers data directly between I/O and RAM.
-5. **Release of Buses:** Once the byte counter reaches zero, the DMA Controller drops `HOLD = 0`, and the CPU resumes normal program execution.
+**3. Basic Operation of DMA (Step-by-Step)**
 
-**4. Advantages**
+1. **DMA Request (`DREQ`):** When an I/O device is ready to send or receive bulk data, it sends a **DMA Request (`DREQ`)** signal to the DMA Controller.
+2. **Bus Request (`HOLD`):** The DMA Controller sends a **`HOLD`** signal to the CPU, requesting control over the Address, Data, and Control buses.
+3. **Hold Acknowledge (`HLDA`):**
+* The CPU finishes its current bus cycle.
+* The CPU puts its Address, Data, and Control buses into a **high-impedance (tri-state)** disconnected state.
+* The CPU sends **`HLDA = 1`** (Hold Acknowledge) to the DMA Controller, handing over bus ownership.
 
-* Eliminates CPU overhead (no instruction fetch/decode per byte), making bulk transfers (hard disks, sound/video cards) ==yellow: 10× to 100× faster ==.
+
+4. **DMA Acknowledge (`DACK`) & Data Transfer:**
+* The DMA Controller becomes the **Bus Master** and sends **`DACK`** to the I/O device.
+* It places the target memory address on the Address Bus and activates **`MEMR` / `MEMW**` and **`IOR` / `IOW**` control signals so data moves **directly between the I/O device and RAM**.
+
+
+5. **Termination & Bus Release:**
+* After each byte/word transfer, the DMA Controller increments its **Address Register** and decrements its **Byte Counter**.
+* When the counter reaches zero (transfer complete), the DMA Controller drops **`HOLD = 0`**, the CPU drops **`HLDA = 0`**, and the CPU resumes normal program execution.
+
+
+
+---
+
+**4. DMA Data Transfer Modes**
+
+* **Burst Mode:** DMA Controller transfers the **entire block of data** in one continuous stretch before returning the bus to the CPU (fastest, but pauses the CPU during transfer).
+* **Cycle Stealing Mode:** DMA Controller transfers **one byte per bus cycle** and immediately returns the bus to the CPU (slower transfer, but CPU continues running smoothly).
+* **Transparent (Hidden) Mode:** DMA transfers data **only when the CPU is busy executing internal instructions** and not using the system bus (zero slowdown for CPU).
+
+---
+
+**5. Advantages of DMA**
+
+* **High Speed:** Eliminates instruction fetch/decode overhead for every byte transferred.
+* **Frees the CPU:** Allows the processor to perform calculations while large data blocks move in the background.
+
 
 ---
 
 ### Question 2: Explain the architecture and operation of the 8255 Programmable Peripheral Interface (PPI), including its modes. [8 Marks]
 
-**1. Introduction to Intel 8255 PPI**
-
-* Intel ==yellow: 8255 == is a general-purpose ==yellow: Programmable Peripheral Interface (PPI) == chip used to connect parallel I/O devices to microprocessors (8085/8086).
-* It provides ==yellow: 24 programmable I/O pins == grouped into three 8-bit ports: ==yellow: Port A (`PA0–PA7`) ==, ==yellow: Port B (`PB0–PB7`) ==, and ==yellow: Port C (`PC0–PC7`) == (split into `PC_Upper` and `PC_Lower`).
-
-**2. Block Diagram of 8255 PPI**
-
-```text
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │                       8255 PPI ARCHITECTURE                         │
-  │                                                                     │
-  │  ┌──────────────┐    ┌───────────────────────────────────────────┐  │
-  │  │ DATA BUS     │◄──►│        INTERNAL 8-BIT DATA BUS            │  │
-  │  │ BUFFER (D0-7)│    └───▲──────────────▲──────────────▲─────────┘  │
-  │  └──────────────┘        │              │              │            │
-  │                          ▼              ▼              ▼            │
-  │  ┌──────────────┐    ┌────────┐    ┌────────┐    ┌───────────────┐  │
-  │  │ READ / WRITE │───►│ GROUP A│    │ GROUP B│    │ CONTROL WORD  │  │
-  │  │ CONTROL LOGIC│    │ CONTROL│    │ CONTROL│    │   REGISTER    │  │
-  │  │ (RD,WR,A0,A1,│    └───┬────┘    └───┬────┘    └───────────────┘  │
-  │  │  CS, RESET)  │        │             │                            │
-  │  └──────────────┘        ▼             ▼                            │
-  │                    [Port A (8)]  [Port B (8)]                       │
-  │                    [Port C_U(4)] [Port C_L(4)]                      │
-  └─────────────────────────────────────────────────────────────────────┘
-
-```
-
-**3. Internal Blocks & Port Addressing**
-
-* **Data Bus Buffer:** Bidirectional 8-bit buffer connecting 8255 to the CPU data bus (`D0–D7`).
-* **Read/Write Control Logic:** Uses `CS`, `RD`, `WR`, `RESET`, and address pins ==yellow: `A1, A0` == to select internal registers:
-* `A1 A0 = 00` $\rightarrow$ **Port A**
-* `A1 A0 = 01` $\rightarrow$ **Port B**
-* `A1 A0 = 10` $\rightarrow$ **Port C**
-* `A1 A0 = 11` $\rightarrow$ **Control Word Register (CWR)**
+<img width="1006" height="723" alt="image" src="https://github.com/user-attachments/assets/f75eddf2-34b2-4252-a1ee-79e55e4c5ef3" />
 
 
-* **Group A & Group B Control:** Group A controls **Port A + Port C Upper (`PC4–PC7`)**; Group B controls **Port B + Port C Lower (`PC0–PC3`)**.
+---
 
-**4. Operating Modes of 8255**
+### Diagram ke Hisab se 8255 PPI ka Easy Explanation
 
-* **1. BSR Mode (Bit Set/Reset Mode — `D7 = 0` in CWR):**
-* Applies ==yellow: only to Port C ==; allows setting (`1`) or resetting (`0`) any single pin of Port C (`PC0–PC7`) individually without affecting other pins.
+**1. Supply (+5V & GND) [Top-Left]**
+
+* 8255 chip ko chalane ke liye **+5V** power supply aur **GND** (Ground) diya jaata hai.
 
 
-* **2. I/O Modes (`D7 = 1` in CWR):**
-* ==yellow: Mode 0 (Simple / Basic I/O) ==: Ports A, B, `PC_U`, and `PC_L` work as simple unlatched input or output ports without handshaking signals.
-* ==yellow: Mode 1 (Strobed I/O with Handshaking) ==: Port A and Port B act as latched I/O ports while ==yellow: Port C pins act as handshaking signals == (`STB, IBF, INTR` for input; `OBF, ACK, INTR` for output).
-* ==yellow: Mode 2 (Bidirectional Bus Mode) ==: ==yellow: Only Port A == works as a bidirectional 8-bit bus (both input and output) using `PC3–PC7` for handshaking; Port B operates in Mode 0 or Mode 1.
+
+**2. Data Bus Buffer (`D7 – D0`) [Middle-Left]**
+
+* Ye ek **two-way (bidirectional) darwaza** hai jo bahar ke CPU data bus (`D7–D0`) ko andar ke **8-bit Internal Bus** se jodta hai.
+
+
+* CPU jo bhi data ya command bhejta/padhta hai, woh isi buffer se hokar guzarta hai.
+
+
+
+**3. Read/Write Control Logic [Bottom-Left]**
+
+* Ye poori chip ka **manager** hai jo CPU ke 6 signals leta hai:
+
+
+* **`RD` (Read):** `0` hone par CPU data padhta hai.
+
+
+* **`WR` (Write):** `0` hone par CPU data ya control word likhta hai.
+
+
+* **`A0, A1`:** Batate hain ki kaunsa port select hua hai (`00` = Port A, `01` = Port B, `10` = Port C, `11` = Control Register).
+
+
+* **`RESET`:** `1` hone par sab kuch reset ho jaata hai aur saare ports Input ban jaate hain.
+
+
+* **`CS` (Chip Select):** `0` hone par hi 8255 chip ON hoti hai.
+
+
+
+
+* *Arrow dekho:* Yahan se brown/orange lines nikal kar **Data Bus Buffer**, **Group A Control**, **Group B Control**, aur chaaron **Ports** ko command/enable signal bhejti hain.
+
+
+
+**4. 8-bit Internal Bus [Center Vertical Strip]**
+
+* Ye beech ki **main highway** hai jo Data Bus Buffer, Group Controls, aur chaaron I/O Ports ko aapas mein jodti hai.
+
+
+
+**5. Group A Control & Group A Ports [Top-Middle & Top-Right]**
+
+* **Group A Control** CPU se command lekar do ports ko control karta hai (pink arrows dekho):
+
+
+1. **Group A Port A (8-bit):** `PA7 – PA0` pins (Input, Output, ya Bidirectional ban sakta hai).
+
+
+2. **Group A Port C Upper (4-bit):** `PC7 – PC4` (`PC_U`) pins.
+
+
+
+
+
+**6. Group B Control & Group B Ports [Bottom-Middle & Bottom-Right]**
+
+* **Group B Control** neeche ke do ports ko control karta hai (pink arrows dekho):
+
+
+1. **Group B Port C Lower (4-bit):** `PC3 – PC0` (`PC_L`) pins.
+
+
+2. **Group B Port B (8-bit):** `PB7 – PB0` pins (Input ya Output ban sakta hai).
+
+
+
+
+
+---
+
+### Diagram Yaad Rakhne ki Super Easy Trick (Left $\rightarrow$ Center $\rightarrow$ Right)
+
+1. **Left side (3 cheezein):** Upar **Supply (+5V/GND)**, beech mein **Data Bus Buffer (`D7–D0`)**, neeche **Read/Write Control Logic (`RD, WR, A0, A1, RESET, CS`)**.
+
+
+2. **Center (Vertical):** **8-bit Internal Bus**.
+
+
+3. **Middle-Right (2 Controls):** Upar **Group A Control**, neeche **Group B Control**.
+
+
+4. **Right Side (4 Ports):** Upar se neeche order yaad rakh—**Port A (8)** $\rightarrow$ **Port C Upper (4)** $\rightarrow$ **Port C Lower (4)** $\rightarrow$ **Port B (8)**.
+
+
+
+*(Aur exam mein iske baad wahi 4 modes—**BSR Mode, Mode 0, Mode 1, Mode 2**—likh dena, 8 mein se 8 pakke!)*
 
 
 
@@ -676,77 +801,33 @@ END START
 
 ### Question 4: Differentiate between minimum-mode and maximum-mode configuration of 8086. [8 Marks]
 
-**Introduction**
+**Minimum Mode vs. Maximum Mode of 8086 (Super Short & Exam-Ready)**
 
-* Intel 8086 operates in two hardware configurations selected via ==yellow: Pin 33 (`MN/MX`) ==:
-* ==yellow: `MN/MX = +5V (1)` == $\rightarrow$ **Minimum Mode** (Single-processor system).
-* ==yellow: `MN/MX = 0V (0)` == $\rightarrow$ **Maximum Mode** (Multiprocessor system with 8087/8089).
+* **Mode Selection:** Decided by **Pin 33 (`MN/MX`)**:
+* **`MN/MX = 1` (+5V):** Minimum Mode (Single processor)
+* **`MN/MX = 0` (GND):** Maximum Mode (Multiprocessor)
 
 
 
-**Comparison Table**
-
-| S.No | Parameter | Minimum Mode (`MN/MX = 1`) | Maximum Mode (`MN/MX = 0`) |
+| S.No | Basis | Minimum Mode (`MN/MX = 1`) | Maximum Mode (`MN/MX = 0`) |
 | --- | --- | --- | --- |
-| **1** | **Pin 33 (`MN/MX`)** | Connected to ==yellow: `+5V` (Logic 1) == | Connected to ==yellow: `GND` (Logic 0) == |
-| **2** | **System Type** | ==yellow: Uniprocessor == (single 8086 CPU) | ==yellow: Multiprocessor == (8086 + 8087 / 8089) |
-| **3** | **Control Signals** | Generated ==yellow: directly by 8086 == | Generated externally by ==yellow: 8288 Bus Controller == |
-| **4** | **Status Signals** | `M/IO`, `RD`, `WR` available directly | `S0, S1, S2` status lines decoded by 8288 |
-| **5** | **Bus Arbitration (DMA)** | Uses ==yellow: `HOLD` and `HLDA` == pins | Uses ==yellow: `RQ/GT0` and `RQ/GT1` == pins |
-| **6** | **Instruction Queue Status** | Not available externally | Available via ==yellow: `QS0` and `QS1` == pins |
-| **7** | **Hardware Cost & Design** | Simpler and cheaper (no 8288 needed) | More complex and costly (requires 8288) |
-| **8** | **Bus Lock (`LOCK`)** | Not available | Available (`LOCK` pin prevents bus takeover) |
+| **1** | **Pin 33 (`MN/MX`)** | Connected to **+5V (Logic 1)** | Connected to **GND (Logic 0)** |
+| **2** | **Processor Count** | **Single** 8086 processor | **Multiple** processors (8086 + 8087/8089) |
+| **3** | **Control Signals** | Generated **directly by 8086** (`M/IO, RD, WR`) | Generated externally by **8288 Bus Controller** |
+| **4** | **DMA Signals** | Uses **`HOLD` & `HLDA**` | Uses **`RQ/GT0` & `RQ/GT1**` |
+| **5** | **Status & Queue Pins** | Not available | `S0, S1, S2` & `QS0, QS1` available |
+| **6** | **Bus Lock (`LOCK`)** | Not supported | Supported (`LOCK` pin active) |
+| **7** | **Cost & Circuit** | Simple & low cost | Complex & expensive (needs 8288 chip) |
 
-**Key Pin Reassignments (Pins 24–31)**
+**Quick Memory Trick:**
 
-* In **Minimum Mode**, pins 24–31 act as: `INTA, ALE, DEN, DT/R, M/IO, WR, HLDA, HOLD`.
-* In **Maximum Mode**, the same pins 24–31 change to: `QS1, QS0, S0, S1, S2, LOCK, RQ/GT1, RQ/GT0`.
+* **Min Mode (`1`)** = **1** CPU, **direct** control signals, `HOLD/HLDA`, cheap.
+* **Max Mode (`0`)** = **Many** CPUs, **8288** controller needed, `RQ/GT`, `LOCK` pin.
 
----
 
-### Question 5: Design a memory interface for EPROM and RAM chips, showing the address range and decoding. [8 Marks]
 
-**Problem Statement (Standard Exam Design)**
 
-* Interface ==yellow: 8 KB EPROM == (using two `4K × 8` chips) and ==yellow: 8 KB RAM == (using two `4K × 8` chips) with an 8085/8086 microprocessor using a ==yellow: `3-to-8 Decoder (74LS138)` ==, starting EPROM at `0000H` and RAM at `2000H`.
 
-**1. Address Line Calculation**
-
-* Each chip size is ==yellow: 4 KB == ($4096 = 2^{12}$ bytes), so ==yellow: 12 address lines (`A0 – A11`) == connect directly to all four memory chips.
-* Remaining upper address lines (`A12, A13, A14, A15`) are used for ==yellow: Chip Select (`CS`) decoding == via `74LS138`.
-
-**2. Address Decoding Table**
-
-| Chip | `A15` | `A14` | `A13` | `A12` | `A11 – A0` | Starting Address | Ending Address | Decoder Output |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **EPROM-1 (4 KB)** | `0` | `0` | `0` | `0` | `000H – FFFH` | ==yellow: `0000H` == | ==yellow: `0FFFH` == | `Y0` (`000`) |
-| **EPROM-2 (4 KB)** | `0` | `0` | `0` | `1` | `000H – FFFH` | ==yellow: `1000H` == | ==yellow: `1FFFH` == | `Y1` (`001`) |
-| **RAM-1 (4 KB)** | `0` | `0` | `1` | `0` | `000H – FFFH` | ==yellow: `2000H` == | ==yellow: `2FFFH` == | `Y2` (`010`) |
-| **RAM-2 (4 KB)** | `0` | `0` | `1` | `1` | `000H – FFFH` | ==yellow: `3000H` == | ==yellow: `3FFFH` == | `Y3` (`011`) |
-
-**3. Interfacing Circuit Diagram**
-
-```text
-                    ┌───────────────────┐
-  A12 ─────────────►│ A                 │
-  A13 ─────────────►│ B     74LS138     ├──► Y0 ──► CS (EPROM-1: 0000H–0FFFH)
-  A14 ─────────────►│ C   3-to-8 DECODER├──► Y1 ──► CS (EPROM-2: 1000H–1FFFH)
-                    │                   ├──► Y2 ──► CS (RAM-1:   2000H–2FFFH)
-  A15 ──────► (E1)  │                   ├──► Y3 ──► CS (RAM-2:   3000H–3FFFH)
-  IO/M ─────► (E2)  └───────────────────┘
-  +5V ──────► (E3)
-
-  A0–A11 ─────────► Connected to Address Pins (A0–A11) of all 4 chips
-  D0–D7  ◄────────► Connected to Data Pins (D0–D7) of all 4 chips
-  RD     ─────────► Connected to OE (Output Enable) of EPROM-1, EPROM-2, RAM-1, RAM-2
-  WR     ─────────► Connected to WE (Write Enable) of RAM-1 and RAM-2 only
-
-```
-
-**4. Key Interfacing Rules**
-
-* **Enable Logic:** `74LS138` is enabled only when `A15 = 0` (`E1`), `IO/M = 0` (`E2`, Memory operation), and `E3 = +5V`.
-* **Read/Write Connections:** ==yellow: `RD` == connects to `OE` of both EPROM and RAM chips, whereas ==yellow: `WR` == connects ==yellow: only to RAM chips == (since EPROM is read-only).
 
 ---
 
@@ -754,89 +835,210 @@ END START
 
 ### Question 1: Explain and compare real mode and protected mode operation of the 80386. [8 Marks]
 
+
 **Introduction**
 
-* Intel 80386 operates in ==yellow: Real Mode ==, ==yellow: Protected Mode ==, and ==yellow: Virtual 8086 Mode ==.
-* After reset, 80386 starts in ==yellow: Real Mode ==; setting ==yellow: `PE = 1` == (Bit 0 of `CR0`) switches it to ==yellow: Protected Mode ==.
+* **Operating Modes:** 80386 works in three modes: **Real Mode**, **Protected Mode**, and **Virtual 8086 Mode**.
+* **Default Start:** After power-on or reset, 80386 starts in **Real Mode**.
+* **Mode Switch:** Setting the **PE (Protection Enable)** bit (Bit 0) of register **CR0** to `1` switches it to **Protected Mode**.
 
-**1. Real Mode Operation**
+---
 
-* **Fast 8086 Mode:** Operates like a high-speed 16-bit 8086 processor.
-* **Memory & Segment Size:** Uses 20 address lines ($A_0–A_{19}$) to access ==yellow: 1 MB == memory, with a maximum segment size of ==yellow: 64 KB ==.
-* **Address Calculation:** Segment registers store the base address directly:
+**(A) Real Mode Operation**
 
-$$\text{Physical Address} = (\text{Segment} \times 10\text{H}) + \text{Offset}$$
+* **High-Speed 8086:** It behaves like a very fast 16-bit 8086 processor.
+* **Memory Limit:** Uses 20 address lines ($A_0 - A_{19}$) to access a maximum of **1 MB** physical memory.
+* **Segment Size:** Maximum size of one segment is **64 KB**.
+* **Segment Registers:** Store the **actual segment base address** directly (no selector).
+* **Address Formula:** $\text{Physical Address} = (\text{Segment} \times 10\text{H}) + \text{Offset}$.
+* **No Security:** No protection, no paging, and no multitasking. All programs run with full access (Privilege Level 0).
+* **Interrupts:** Uses **Interrupt Vector Table (IVT)** fixed at memory location `00000H – 003FFH`.
+* **Main Use:** System initialization (setting up GDT/IDT) and running old DOS/8086 programs.
+
+```text
+  Segment (16-bit) ──► [ × 10H ] ──┐
+                                   ├──► ( + ) ──► 20-bit Physical Address (1 MB max)
+  Offset (16-bit)  ────────────────┘
+
+```
+
+---
+
+**(B) Protected Mode Operation**
+
+* **How to Enter:** Create GDT & IDT $\rightarrow$ Load via `LGDT`/`LIDT` $\rightarrow$ Set `PE = 1` in `CR0` $\rightarrow$ Far `JMP` to reload `CS`.
+* **Segment Selector:** Segment registers store a **16-bit Selector** made of:
+* **Index (13 bits):** Selects descriptor number (`0 – 8191`).
+* **TI (1 bit):** Table Indicator (`0 = GDT`, `1 = LDT`).
+* **RPL (2 bits):** Requested Privilege Level (`0 – 3`).
 
 
-* **No Protection/Paging:** No privilege levels, no paging, and uses ==yellow: IVT == fixed at `00000H–003FFH`.
+* **Descriptor Table:** The selector points to an **8-byte Descriptor** in GDT or LDT containing Base Address, Limit, and Access Rights.
+* **Address Formula:**
+* $\text{Linear Address} = \text{Descriptor Base} + 32\text{-bit Offset}$.
+* If Paging is ON (`PG = 1`), the Paging Unit converts Linear Address into **Physical Address**.
 
-**2. Protected Mode Operation**
 
-* **Full 32-Bit Power:** Uses 32 address lines ($A_0–A_{31}$) to access ==yellow: 4 GB physical memory == and ==yellow: 64 TB virtual memory == (max segment size = ==yellow: 4 GB ==).
-* **Segment Selector & Descriptor Tables:** Segment registers hold a ==yellow: 16-bit Selector == (`13-bit Index + 1-bit TI + 2-bit RPL`) pointing to an ==yellow: 8-byte Descriptor == in ==yellow: GDT/LDT ==.
-* **Address Translation:** $\text{Linear Address} = \text{Descriptor Base} + \text{32-bit Offset}$ (further translated to Physical Address if Paging `PG = 1`).
-* **Security & Multitasking:** Supports ==yellow: 4 Privilege Rings (0–3) ==, hardware multitasking via ==yellow: TSS ==, paging, and ==yellow: IDT ==.
+* **Memory Limit:** Uses 32 address lines ($A_0 - A_{31}$) to access **4 GB** physical memory and **64 TB** virtual memory. Max segment size is **4 GB**.
+* **Protection:** Supports **4 Privilege Levels (Ring 0 to Ring 3)**, limit check, and type check. Violations trigger an exception.
+* **Multitasking & Paging:** Supports hardware multitasking via **TSS (Task State Segment)**, virtual memory via **Paging**, and **Virtual 8086 mode**.
+* **Interrupts:** Uses **Interrupt Descriptor Table (IDT)** with 8-byte gate descriptors (placed anywhere in memory).
 
-**3. Comparison Table**
+```text
+  Selector ────► [GDT / LDT] ────► Base (32-bit) ──┐
+                                                   ├──► ( + ) ──► Linear Addr ──► (Paging PG=1) ──► Physical Addr (4 GB)
+  Offset (32-bit) ─────────────────────────────────┘
+
+```
+
+---
+
+**(C) Comparison: Real Mode vs. Protected Mode**
 
 | S.No | Basis | Real Mode | Protected Mode |
 | --- | --- | --- | --- |
-| **1** | **Activation** | Default on power-on/reset | Set ==yellow: `PE = 1` in `CR0` == |
-| **2** | **Addressable Memory** | ==yellow: 1 MB == | ==yellow: 4 GB == physical, ==yellow: 64 TB == virtual |
-| **3** | **Segment Register** | Holds segment base address | Holds ==yellow: 16-bit Selector == |
-| **4** | **Max Segment Size** | ==yellow: 64 KB == | ==yellow: 4 GB == |
-| **5** | **Protection** | Not supported | Supported (==yellow: Privilege Rings 0–3 ==) |
-| **6** | **Paging & Multitasking** | Not supported | Supported (==yellow: 4 KB Paging & TSS ==) |
-| **7** | **Interrupt Table** | ==yellow: IVT == (fixed at `00000H`) | ==yellow: IDT == (relocatable anywhere) |
+| **1** | **Entry** | Default after reset | Set **PE = 1** in **CR0** |
+| **2** | **Addressable Memory** | 1 MB | 4 GB physical, 64 TB virtual |
+| **3** | **Address Lines Used** | 20 ($A_0 - A_{19}$) | 32 ($A_0 - A_{31}$) |
+| **4** | **Segment Register** | Holds segment base address | Holds **16-bit Selector** (Index + TI + RPL) |
+| **5** | **Address Calculation** | $(\text{Segment} \times 10\text{H}) + \text{Offset}$ | $\text{Descriptor Base} + \text{Offset}$ ($\rightarrow$ Paging) |
+| **6** | **Max Segment Size** | 64 KB | 4 GB |
+| **7** | **Offset Size** | 16-bit | 32-bit |
+| **8** | **Protection** | No | Yes (PL 0–3, limit/type check) |
+| **9** | **Paging / Virtual Memory** | No | Yes |
+| **10** | **Multitasking** | No | Yes (TSS, hardware task switching) |
+| **11** | **Interrupt Table** | IVT (4-byte vectors at `00000H`) | IDT (8-byte gate descriptors, anywhere) |
+| **12** | **Descriptor Tables** | Not used | GDT, LDT, IDT used |
+| **13** | **Use** | System initialization, DOS programs | Modern OS (Windows, Linux) |
+
+Real Mode makes 80386 act like a fast 8086 for booting and setup, whereas Protected Mode provides 4 GB memory, segmentation, paging, protection, and multitasking for modern operating systems.
+
 
 ---
 
 ### Question 2: Compare Intel Core i3, i5, i7, and Atom processors using suitable features. [8 Marks]
 
+
+
 **Introduction**
 
-* Intel manufactures processor families tailored to power efficiency and computing workloads: ==yellow: Intel Atom == targets ultra-low-power portable/IoT devices, whereas ==yellow: Core i3, i5, and i7 == target budget, mid-range, and high-end computers.
+* Intel manufactures different processor families tailored to specific performance, power consumption, and cost requirements.
+* **Intel Atom** is built for ultra-low-power, battery-saving devices, while **Core i3, i5, and i7** are designed for desktops and laptops ranging from basic daily tasks to heavy professional workloads.
 
-**Processor Overview**
+---
 
-* **Intel Atom:** Smallest, cheapest, ultra-low-power (`2–10 W`) CPU designed for maximum battery life in netbooks, tablets, and IoT/embedded devices.
-* **Intel Core i3:** Budget entry-level processor with fewer cores and basic cache; ideal for office work, web browsing, and online classes.
-* **Intel Core i5:** Mid-range all-rounder offering the best price-to-performance ratio with ==yellow: Turbo Boost == and larger cache; ideal for programming and gaming.
-* **Intel Core i7:** High-end performance processor with maximum cores, ==yellow: Hyper-Threading ==, largest L3 cache, and highest clock speeds for 4K editing, 3D rendering, and AI workloads.
+**1. Processor Overview (Point-Wise)**
 
-**Comparison Table**
+* **Intel Atom (Ultra-Low-Power Processor)**
+* **Overview:** Smallest, cheapest, and lowest power-consuming processor family (`2 W – 10 W` TDP).
+* **Performance:** Features fewer, simpler cores (2–4 cores) with lower clock speeds and small cache.
+* **Applications:** Used in small tablets, mini laptops (netbooks), smart kiosks, and IoT/embedded devices where long battery life is the top priority.
+
+
+* **Intel Core i3 (Entry-Level Processor)**
+* **Overview:** Budget-friendly starting processor of the Core series meant for everyday computing.
+* **Performance:** Features 4–8 cores with moderate clock speed, Hyper-Threading, and a small cache memory.
+* **Applications:** Ideal for online classes, web browsing, MS Office (Word/Excel), watching videos, and basic coding (not suited for heavy gaming or 4K video editing).
+
+
+* **Intel Core i5 (Mid-Range All-Rounder Processor)**
+* **Overview:** Most popular mainstream processor offering the best balance between price and performance.
+* **Performance:** Features more cores (6–14 cores), larger cache memory, and **Turbo Boost** (automatic clock speed boost under heavy load).
+* **Applications:** Best for college engineering projects, programming (VS Code, Android Studio), gaming, multitasking, and medium video editing.
+
+
+* **Intel Core i7 (High-End Performance Processor)**
+* **Overview:** Flagship consumer processor built for maximum speed and heavy computing workloads.
+* **Performance:** Features high core counts (8–20 cores), very large L3 cache memory, Hyper-Threading, and the highest Turbo Boost clock speeds.
+* **Applications:** Built for 4K video editing, high-graphics gaming, 3D rendering/animation, and machine learning (consumes more power and is expensive).
+
+
+
+---
+
+**2. Comparison Table**
 
 | S.No | Feature | Intel Atom | Intel Core i3 | Intel Core i5 | Intel Core i7 |
 | --- | --- | --- | --- | --- | --- |
-| **1** | **Category** | ==yellow: Ultra-Low Power == | ==yellow: Entry-Level == | ==yellow: Mid-Range == | ==yellow: High-End == |
-| **2** | **Cores** | 2 – 4 cores | 4 – 8 cores | 6 – 14 cores | 8 – 20 cores |
-| **3** | **Clock Speed** | Low (`1.0–2.0 GHz`) | Moderate | High | ==yellow: Very High == |
-| **4** | **Cache Memory** | Very Small (`1–4 MB`) | Small (`6–12 MB`) | Medium (`12–24 MB`) | ==yellow: Very Large (`18–36 MB`) == |
-| **5** | **Turbo Boost** | Not supported | Limited / Basic | ==yellow: Supported == | ==yellow: Supported (Highest) == |
-| **6** | **Power / Battery** | ==yellow: Very Low (Best battery) == | Low | Moderate | High power consumption |
-| **7** | **Price** | Cheapest | Low | Medium | Expensive |
-| **8** | **Best Applications** | IoT, netbooks, basic tasks | Study, office, browsing | Coding, gaming, multitasking | 4K editing, 3D, heavy rendering |
+| **1** | **Category** | Ultra-Low Power | Entry-Level | Mid-Range | High-End |
+| **2** | **Core Count** | 2 – 4 cores | 4 – 8 cores | 6 – 14 cores | 8 – 20 cores |
+| **3** | **Clock Speed** | Low (`1.0 – 2.0 GHz`) | Moderate | High | Very High |
+| **4** | **Cache Memory** | Very Small (`1 – 4 MB`) | Small (`6 – 12 MB`) | Medium (`12 – 24 MB`) | Very Large (`18 – 36 MB`) |
+| **5** | **Turbo Boost** | Not supported | Limited / Basic | Supported (Good) | Supported (Highest) |
+| **6** | **Hyper-Threading** | Limited | Supported | Supported | Supported |
+| **7** | **Power / Battery Use** | Very Low (Best battery) | Low | Moderate | High |
+| **8** | **Price** | Cheapest | Budget / Low | Medium | Expensive |
+| **9** | **Best Applications** | IoT, netbooks, basic browsing | Study, office work, movies | Coding, gaming, multitasking | 4K editing, heavy gaming, 3D |
+
+---
+
+**Conclusion**
+
+* **Intel Atom** excels in power efficiency and portable embedded systems, **Core i3** handles everyday study and office tasks, **Core i5** delivers the best price-to-performance balance for programming and gaming, and **Core i7** powers the most demanding computing applications.
+
 
 ---
 
 ### Question 3: Explain the architecture of the 80386 microprocessor with a neat block diagram. [8 Marks]
 
+
 **Introduction**
 
-* Intel 80386 is a ==yellow: 32-bit microprocessor == with a ==yellow: 32-bit data bus == and ==yellow: 32-bit address bus ==, addressing ==yellow: 4 GB == physical memory and ==yellow: 64 TB == virtual memory using ==yellow: 6 parallel functional units ==.
+* **32-Bit Microprocessor:** Intel **80386** is a 32-bit microprocessor featuring a **32-bit data bus** and a **32-bit address bus**.
+* **Memory Capacity:** It can address up to **4 GB** ($2^{32}$ bytes) of physical memory and **64 TB** ($2^{46}$ bytes) of virtual memory.
+* **Parallel Processing:** Its internal architecture is divided into **6 functional units** operating in parallel (pipelining) to achieve high-speed instruction execution.
 
-**Block Diagram of 80386**
-<img width="1208" height="607" alt="image" src="https://github.com/user-attachments/assets/b6c24b5e-dba9-466c-9962-500b1d688844" />
+---
+
+**Block Diagram of Intel 80386 Architecture**
+
+<img width="1168" height="601" alt="image" src="https://github.com/user-attachments/assets/ed62f433-8ab4-4a9e-8560-7fd34b39bba8" />
+
+---
+
+**Functional Units of 80386 (Point-Wise)**
+
+**1. Bus Interface Unit (BIU)**
+
+* Acts as the bridge between the 80386 microprocessor and external memory or I/O devices.
+* Controls the **32-bit Data Bus** and **32-bit Address Bus** to fetch instructions and read/write data.
+* Manages bus control signals and prioritizes bus requests from other internal units.
+
+**2. Code Prefetch Unit**
+
+* Fetches upcoming machine instructions from memory via the BIU whenever the external bus is idle.
+* Stores these raw instruction bytes in a **16-byte Prefetch Queue** (FIFO), reducing CPU wait time during instruction fetch.
+
+**3. Instruction Decode Unit**
+
+* Reads raw instruction bytes from the 16-byte prefetch queue and decodes them into internal micro-instructions.
+* Stores up to **3 decoded instructions** in a dedicated **Decoded Instruction Queue** so the Execution Unit can execute them immediately.
+
+**4. Execution Unit (EU)**
+
+* Executes the decoded instructions received from the Instruction Decode Unit.
+* Consists of three key subunits:
+* **Control Unit:** Generates internal timing and control signals to coordinate execution.
+* **32-Bit ALU & Barrel Shifter:** Performs fast 32-bit arithmetic, logical, and multi-bit shift/rotate operations in a single clock cycle.
+* **Register Bank:** Contains eight 32-bit general-purpose registers (`EAX, EBX, ECX, EDX, ESI, EDI, EBP, ESP`), instruction pointer (`EIP`), and `EFLAGS`.
 
 
-**Six Functional Units**
 
-* **1. Bus Interface Unit (BIU):** Connects 80386 to external memory/I/O via 32-bit address and data buses.
-* **2. Code Prefetch Unit:** Fetches upcoming instruction bytes via BIU into a ==yellow: 16-byte prefetch queue ==.
-* **3. Instruction Decode Unit:** Decodes instructions from the prefetch queue into micro-ops and stores up to ==yellow: 3 decoded instructions ==.
-* **4. Execution Unit (EU):** Executes decoded instructions using the ==yellow: Control Unit ==, ==yellow: 32-bit ALU & Barrel Shifter ==, and ==yellow: 32-bit Register Bank == (`EAX–ESP, EFLAGS`).
-* **5. Segmentation Unit (SU):** Translates ==yellow: Logical Address == into ==yellow: 32-bit Linear Address == and checks segment limits/privilege rings.
-* **6. Paging Unit (PU):** Translates ==yellow: 32-bit Linear Address == into ==yellow: 32-bit Physical Address == using ==yellow: 4 KB pages == (when `PG = 1` in `CR0`).
+**5. Segmentation Unit (SU)**
+
+* Translates a **Logical Address** (16-bit Selector + 32-bit Offset) into a **32-bit Linear Address** using descriptor tables (**GDT / LDT**).
+* Enforces hardware memory protection by checking segment limits, access rights, and **4 Privilege Rings (Ring 0 to Ring 3)**.
+
+**6. Paging Unit (PU)**
+
+* Translates the **32-bit Linear Address** (from the Segmentation Unit) into a **32-bit Physical Address**.
+* Divides memory into **4 KB pages** using a two-level lookup (Page Directory and Page Table) along with a **32-entry TLB cache** to support **Virtual Memory** and multitasking (enabled via the `PG` bit in `CR0`).
+
+---
+
+**Conclusion**
+
+* By combining a 6-stage parallel pipeline with dedicated on-chip Segmentation and Paging units, the Intel 80386 delivers fast 32-bit processing, hardware memory protection, and virtual memory support for modern operating systems.
 
 ---
 
@@ -844,60 +1046,128 @@ $$\text{Physical Address} = (\text{Segment} \times 10\text{H}) + \text{Offset}$$
 
 **Introduction**
 
-* ==yellow: Paging == converts a ==yellow: 32-bit Linear Address == into a ==yellow: 32-bit Physical Address == to support ==yellow: Virtual Memory == and eliminate external fragmentation.
-* Enabled by setting ==yellow: `PG = 1` (Bit 31 of `CR0`) == in Protected Mode, dividing memory into ==yellow: 4 KB pages ==.
+* **What is Paging:** Paging is a hardware memory-management mechanism in the Intel 80386 that translates a **32-bit Linear Address** (generated by the Segmentation Unit) into a **32-bit Physical Address**.
+* **Purpose:** It enables **Virtual Memory** (allowing programs larger than physical RAM to run using disk swap space) and eliminates **external memory fragmentation**.
+* **Activation:** Paging works only in **Protected Mode** and is enabled by setting the **PG (Paging) bit (Bit 31)** of Control Register **CR0** to `1`.
 
-**32-Bit Linear Address Split & Two-Level Lookup**
+---
+
+**Key Components of 80386 Paging**
+
+* **Page Size:** Both linear memory and physical RAM are divided into fixed-size blocks of **4 KB** ($2^{12} = 4,096$ bytes).
+* **CR3 Register (Page Directory Base Register – PDBR):** Stores the starting physical base address of the **Page Directory**.
+* **Two-Level Table Hierarchy:**
+1. **Page Directory:** A 4 KB table containing **1,024 Page Directory Entries (PDEs)** (4 bytes each). Each entry points to a Page Table.
+2. **Page Table:** A 4 KB table containing **1,024 Page Table Entries (PTEs)** (4 bytes each). Each entry points to a **4 KB Physical Page Frame** in RAM.
+
+
+* **TLB (Translation Lookaside Buffer):** A high-speed **32-entry on-chip cache** that stores the most recently used linear-to-physical page translations to avoid slow two-level RAM lookups.
+
+---
+
+**32-Bit Linear Address Format**
+The 32-bit Linear Address is split into **three fields**:
 
 ```text
-  [Linear Address] ──► [ DIR (10-bit) ]   [ TABLE (10-bit) ]   [ OFFSET (12-bit) ]
-                            │                   │                     │
-                            ▼                   ▼                     │
-  [CR3 Register] ───► [Page Directory] ──► [Page Table] ───► [Page Frame Base]
-                      (1,024 Entries)      (1,024 Entries)            │
-                                                                      ▼
-                                                         [32-bit Physical Address]
+  ┌─────────────────────┬─────────────────────┬─────────────────────┐
+  │  DIRECTORY (10-bit) │    TABLE (10-bit)   │   OFFSET (12-bit)   │
+  │    Bits (31 – 22)   │    Bits (21 – 12)   │    Bits (11 – 0)    │
+  └─────────────────────┴─────────────────────┴─────────────────────┘
 
 ```
 
-**Step-by-Step Translation**
+* **Directory (`Bits 31–22` – 10 bits):** Selects 1 out of 1,024 entries in the **Page Directory**.
+* **Table (`Bits 21–12` – 10 bits):** Selects 1 out of 1,024 entries in the **Page Table**.
+* **Offset (`Bits 11–0` – 12 bits):** Selects the exact byte inside the **4 KB Physical Page Frame** ($2^{12} = 4,096$ bytes).
 
-* **1. `CR3` Register (PDBR):** Holds the base physical address of the ==yellow: Page Directory == (1,024 entries × 4 bytes = 4 KB).
-* **2. Directory Lookup (`Bits 31–22`):** Upper 10 bits index into the Page Directory to fetch the base address of a ==yellow: Page Table ==.
-* **3. Table Lookup (`Bits 21–12`):** Middle 10 bits index into the Page Table (1,024 entries) to fetch the base address of a ==yellow: 4 KB Physical Page Frame ==.
-* **4. Byte Offset (`Bits 11–0`):** Lower 12 bits are added to the Page Frame base to form the final ==yellow: 32-bit Physical Address ==.
-* **5. `TLB` (Translation Lookaside Buffer):** A 32-entry high-speed cache inside 80386 that stores recent page translations for fast access.
+---
+
+**Block Diagram of 80386 Paging Mechanism**
+
+```text
+  [32-bit Linear Address] ──► [ DIR (10) ]      [ TABLE (10) ]      [ OFFSET (12) ]
+                                   │                  │                    │
+                                   ▼                  ▼                    │
+  [CR3 (PDBR)] ──────────► [Page Directory] ─► [Page Table] ────► [Page Frame Base]
+                           (1,024 Entries)     (1,024 Entries)             │
+                                                                           ▼
+                                                             [32-bit Physical Address]
+
+```
+
+---
+
+**Step-by-Step Address Translation Process**
+
+1. **TLB Check:** The Paging Unit first checks if the page translation is already cached in the **TLB**. If found (**TLB Hit**), the physical address is generated immediately.
+2. **Page Directory Lookup:** On a TLB Miss, **CR3** provides the base address of the **Page Directory**. The upper **10-bit Directory** field is added to locate the **Page Directory Entry (PDE)**, which gives the base address of the **Page Table**.
+3. **Page Table Lookup:** The middle **10-bit Table** field is added to the Page Table base to locate the **Page Table Entry (PTE)**, which gives the base address of the **4 KB Physical Page Frame**.
+4. **Physical Address Formation:** The lower **12-bit Offset** is added to the Page Frame base address to produce the final **32-bit Physical Address**.
+
+---
+
+**Page Table Entry (PTE) Control Bits (Important for Exams)**
+Each 32-bit entry contains the 20-bit Page Frame Address along with status/protection bits:
+
+* **`P` (Present Bit):** `1` = Page is currently in physical RAM; `0` = Page is on hard disk (triggers a **Page Fault** exception so the OS can load it).
+* **`R/W` (Read/Write Bit):** `0` = Read-only page; `1` = Read/Write allowed.
+* **`U/S` (User/Supervisor Bit):** `0` = Supervisor/OS level only (Rings 0–2); `1` = Accessible by User programs (Ring 3).
+* **`A` (Accessed) & `D` (Dirty):** `A = 1` indicates the page was read/written; `D = 1` indicates the page was modified (must be saved to disk before swapping out).
+
+---
+
+**Advantages of Paging**
+
+* **Virtual Memory Support:** Allows execution of programs larger than available physical RAM by swapping inactive 4 KB pages to disk.
+* **No External Fragmentation:** Any free 4 KB physical page frame can be mapped to any linear page without needing contiguous memory.
+* **Page-Level Protection:** Protects OS code and user data using `R/W` and `U/S` permission bits.
+
+The 80386 paging mechanism uses a two-level table structure (Page Directory and Page Table) accelerated by the TLB cache to translate linear addresses into physical addresses, enabling virtual memory and secure multitasking.
 
 ---
 
 ### Question 5: Write a short note on Pentium IV and compare 8086 and 80386. [8 Marks]
 
-**Part A: Short Note on Pentium IV**
+**Part A: Short Note on Intel Pentium IV**
 
-* **Launch & Architecture:** Launched by Intel in ==yellow: November 2000 == based on the ==yellow: NetBurst Microarchitecture == (`1.3 GHz – 3.8 GHz`).
-* **Key Features:**
-* ==yellow: Hyper-Pipelined Technology ==: Deep ==yellow: 20-stage pipeline == (later 31 stages) enabling high clock speeds.
-* ==yellow: Rapid Execution Engine ==: Two integer ALUs running at ==yellow: double the core clock speed ==.
-* ==yellow: Execution Trace Cache (L1) ==: Stores up to ==yellow: 12,000 decoded micro-ops == to avoid repeated decoding.
-* ==yellow: Hyper-Threading (HT) ==: Makes 1 physical core appear as ==yellow: 2 logical CPUs == to the OS.
-* ==yellow: Quad-Pumped FSB == (`400/533/800 MHz`) and ==yellow: SSE2/SSE3 == SIMD instructions for faster multimedia processing.
+**Introduction**
 
+* **Launch:** Intel launched the **Pentium IV** in **November 2000** as a 7th-generation x86 processor.
+* **Microarchitecture:** Built on the new **NetBurst Microarchitecture** (32-bit x86, later extended to 64-bit EM64T).
+* **Primary Goal:** Engineered specifically to achieve ultra-high clock speeds ranging from **1.3 GHz up to 3.8 GHz**.
 
+**Key Features of Pentium IV**
 
-**Part B: Comparison Between 8086 and 80386**
+* **Hyper-Pipelined Technology:** Features a deep **20-stage pipeline** (expanded to 31 stages in Prescott models) compared to 10 stages in Pentium III, enabling higher clock frequencies.
+* **Rapid Execution Engine:** Two integer ALUs run at **twice the core clock frequency**, executing basic integer instructions in half a clock cycle.
+* **Execution Trace Cache (L1):** Stores up to **12,000 decoded micro-operations** instead of raw instructions, eliminating repeated decoding delays.
+* **Hyper-Threading (HT) Technology:** Allows a single physical processor core to appear as **two logical processors** to the operating system, improving multitasking efficiency.
+* **Quad-Pumped System Bus (FSB):** Operates at **400 / 533 / 800 MHz** by transferring 4 data words per clock cycle for high memory bandwidth.
+* **SSE2 & SSE3 Instruction Sets:** Adds 144 new SIMD instructions to accelerate multimedia, 3D gaming, and audio/video processing.
+* **Limitations:** High clock speeds and deep pipelines led to high power consumption and significant heat dissipation.
+
+---
+
+**Part B: Comparison Between 8086 and 80386 Microprocessors**
 
 | S.No | Parameter | 8086 Microprocessor | 80386 Microprocessor |
 | --- | --- | --- | --- |
-| **1** | **Processor Size** | ==yellow: 16-bit == | ==yellow: 32-bit == |
+| **1** | **Processor Size** | 16-bit microprocessor | 32-bit microprocessor |
 | **2** | **Data Bus** | 16-bit | 32-bit |
 | **3** | **Address Bus** | 20-bit ($A_0 - A_{19}$) | 32-bit ($A_0 - A_{31}$) |
-| **4** | **Physical Memory** | ==yellow: 1 MB == | ==yellow: 4 GB == |
-| **5** | **Virtual Memory** | Not supported | ==yellow: 64 TB == |
-| **6** | **Operating Modes** | Single mode (Real Mode) | 3 modes (==yellow: Real, Protected, Virtual 8086 ==) |
-| **7** | **Prefetch Queue** | 6-byte queue | 16-byte queue |
-| **8** | **Functional Units** | 2 units (`BIU` & `EU`) | ==yellow: 6 parallel units == |
-| **9** | **Memory Protection & Paging** | Not supported | ==yellow: Supported == (Rings 0–3 & 4 KB Paging) |
-| **10** | **Pin Count** | 40 pins (DIP) | 132 pins (PGA) |
+| **4** | **Physical Memory** | 1 MB ($2^{20}$ bytes) | 4 GB ($2^{32}$ bytes) |
+| **5** | **Virtual Memory** | Not supported | Up to 64 TB ($2^{46}$ bytes) |
+| **6** | **Operating Modes** | Single mode (Real Mode only) | 3 modes (Real, Protected, Virtual 8086) |
+| **7** | **Clock Frequency** | 5 MHz – 10 MHz | 16 MHz – 40 MHz |
+| **8** | **Prefetch Queue** | 6-byte instruction queue | 16-byte instruction queue |
+| **9** | **Architecture Units** | 2 units (`BIU` and `EU`) | 6 functional units working in parallel |
+| **10** | **Registers** | 16-bit (`AX, BX, CX, DX`, etc.) | 32-bit (`EAX, EBX, ECX, EDX`, etc.) |
+| **11** | **Memory Protection** | Not supported | Supported (4 Privilege Rings 0–3) |
+| **12** | **Paging & Multitasking** | Not supported | Supported (4 KB pages & hardware TSS) |
+| **13** | **Pin Count** | 40 pins (DIP) | 132 pins (PGA) |
+
+Pentium IV introduced the high-frequency NetBurst architecture with Hyper-Threading and Execution Trace Cache, while the evolution from 8086 to 80386 marked the leap from 16-bit real-mode computing (1 MB) to full 32-bit protected-mode computing (4 GB) with built-in paging and multitasking.
+
 ---
 
 ## SHORT NOTES 
