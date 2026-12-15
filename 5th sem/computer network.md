@@ -40,19 +40,409 @@
 
 1. ⭐ **Routing Algorithms:** Explain distance-vector and link-state routing, and compare them with examples.  
     **4 papers:** Nov–Dec 2021, Apr–May 2025, Nov–Dec 2025, Apr–May 2026.
+       **Q1. Explain Distance Vector and Link State Routing and compare them.**
+
+---
+
+**Ans.**
+
+**• Introduction**
+
+* **Routing** ka matlab hai Source se Destination tak packet bhejne ke liye **best (lowest-cost) path** dhoondhna.
+* Yeh kaam **Routing Algorithms** karte hain aur result ko **Routing Table** mein save karte hain.
+* Iske **2 main algorithms** hain:
+1. **Distance Vector Routing (DVR)**
+2. **Link State Routing (LSR)**
+
+
+
+---
+
+**• Example Network:**
+
+```text
+        1           2           1
+   (A) ------- (B) ------- (C) ------- (D)
+    \                     /
+     +--------- 5 -------+
+
+```
+
+*(Edges: A–B = 1, A–C = 5, B–C = 2, C–D = 1)*
+
+---
+
+### **(A) Distance Vector Routing (DVR)**
+
+* Yeh **Bellman-Ford Algorithm** par kaam karta hai.
+* Har router ko sirf apne **direct neighbors** ki jaankari hoti hai, poore network ka map nahi hota ("Routing by rumor").
+* Har router apni **poori Routing Table** har thodi der mein (periodic, jaise har 30 sec) sirf apne direct neighbors ko bhejta hai.
+* **Formula:** $D_x(y) = \min_v \{ c(x, v) + D_v(y) \}$
+
+**1. Initial Table (Sirf Direct Neighbors ka Distance):**
+
+| From \ To | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| **A** | 0 | 1 | 5 | $\infty$ |
+| **B** | 1 | 0 | 2 | $\infty$ |
+| **C** | 5 | 2 | 0 | 1 |
+| **D** | $\infty$ | $\infty$ | 1 | 0 |
+
+**2. Final Table (Neighbors se table exchange karne ke baad Shortest Path):**
+
+* *A se C ka naya path:* `A -> B -> C` = $1 + 2 = 3$ (5 se chhota hai, isliye update hoga).
+* *A se D ka naya path:* `A -> B -> C -> D` = $1 + 2 + 1 = 4$.
+
+| From \ To | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| **A** | 0 | 1 | 3 | 4 |
+| **B** | 1 | 0 | 2 | 3 |
+| **C** | 3 | 2 | 0 | 1 |
+| **D** | 4 | 3 | 1 | 0 |
+
+---
+
+### **(B) Link State Routing (LSR)**
+
+* Yeh **Dijkstra's Shortest Path First (SPF) Algorithm** par kaam karta hai.
+* Har router ke paas **poore network ka complete map (topology)** hota hai.
+* Har router sirf apne direct links ki jaankari (**LSP - Link State Packet**) poore network ke sabhi routers ko bhejta hai (**Flooding** ke through), aur yeh updates sirf tab bheje jate hain jab network mein koi change aaye (**Event-triggered**).
+
+**Dijkstra's Calculation (Source = A ke liye):**
+
+* **Shortest Path Tree:** `(A) --1--> (B) --2--> (C) --1--> (D)`
+
+| Step / Visited | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| **Initial (A)** | **[0]** | 1 | 5 | $\infty$ |
+| **Visit B (1)** | 0 | **[1]** | 3 *(1+2)* | $\infty$ |
+| **Visit C (3)** | 0 | 1 | **[3]** | 4 *(3+1)* |
+| **Visit D (4)** | 0 | 1 | 3 | **[4]** |
+
+---
+
+### **(C) Comparison: DVR vs LSR**
+
+| Feature | Distance Vector Routing (DVR) | Link State Routing (LSR) |
+| --- | --- | --- |
+| **Network Knowledge** | Sirf **direct neighbors** ki knowledge hoti hai. | **Poore network** ka complete map hota hai. |
+| **Info Shared** | **Poori Routing Table** share karta hai. | Sirf apne **direct neighbors ki info (LSP)** share karta hai. |
+| **Recipient** | Sirf apne **direct neighbors** ko bhejta hai. | Network ke **sabhi routers** ko bhejta hai (**Flooding**). |
+| **Update Frequency** | Har thodi der mein (**Periodic**, jaise 30 sec). | Jab network mein koi **change** ho (**Event-triggered**). |
+| **Algorithm Used** | **Bellman-Ford** Algorithm. | **Dijkstra's** Algorithm. |
+| **Convergence Speed** | Slow (Count-to-Infinity problem ho sakti hai). | Fast (Loops nahi bante). |
+| **Example** | **RIP** (Routing Information Protocol). | **OSPF** (Open Shortest Path First).
+
+ |
+
+---
+
+**• Conclusion**
+**DVR** simple hai aur chhote networks ke liye theek hai, lekin slow convergence ki wajah se bade networks mein dikkat karta hai. **LSR** thoda complex zaroor hai par fast aur loop-free hone ki wajah se bade aur modern networks (jaise OSPF) mein sabse zyada use hota hai.
+
     
 2. ⭐ **IPv4 and IPv6:** Compare IPv4 and IPv6; explain the main improvements in IPv6.  
     **3 papers:** Nov–Dec 2021, Nov–Dec 2025, Apr–May 2026.
+---
+
+**Ans.**
+
+### **(a) Introduction**
+
+* **IP (Internet Protocol):** Network Layer (NL) ka main protocol hai jo connectionless aur unreliable (best-effort) datagram service deta hai.
+* **IPv4:** Yeh 32-bit address use karta hai, jisse lagbhag $2^{32}$ (~4.3 billion) unique addresses bante hain.
+* **IPv6:** Yeh 128-bit address use karta hai, jisse $2^{128}$ (~340 trillion trillion / undecillion) unique addresses bante hain.
+
+
+
+---
+
+### **(b) Comparison Table ->**
+
+| Feature | IPv4 | IPv6 |
+| --- | --- | --- |
+| **Address Length** | **32-bit** (4 bytes) | **128-bit** (16 bytes) |
+| **Format / Notation** | Dotted Decimal (e.g., `192.168.1.1`) | Hexadecimal Colon-separated (e.g., `2001:0db8::1`) |
+| **Example** | `172.16.254.1` | `2001:db8:3333:4444:5555:6666:7777:8888` |
+| **Number of Addresses** | $2^{32}$ (~4.3 Billion) | $2^{128}$ (~340 Undecillion) |
+| **Configuration** | Manual ya DHCP ke through | Auto-configuration (SLAAC) aur DHCPv6 |
+| **Security (IPsec)** | Optional (baad mein add kiya gaya) | **Built-in / Mandatory** (IPsec default hota hai) |
+| **Header Size** | Variable (**20 to 60 bytes**) | Fixed (**40 bytes**) |
+| **Packet Fragmentation** | Sender aur Routers dono karte hain | Sirf **Sender** karta hai (Routers nahi karte)
+
+ |
+
+---
+
+### **(c) Main Improvements in IPv6**
+
+* **Bigger Address Space:**
+* IPv4 ke 4.3 billion addresses khatam hone lage the. IPv6 128-bit addresses deta hai jisse duniya ke har device (mobiles, IoT, sensors) ko apna unique public IP mil sakta hai aur NAT ki zaroorat khatam ho jati hai.
+
+
+* **Built-in Security (IPsec):**
+* IPv6 mein **IPsec (Internet Protocol Security)** default built-in hota hai, jo data ko encryption aur authentication dekar communication ko zyada safe banata hai.
+
+
+* **Faster & Simple Header:**
+* IPv6 ka header **40 bytes fixed** hota hai aur ismein kam fields hoti hain (checksum field hata di gayi hai), jisse routers packets ko bahut tez process aur forward karte hain.
+
+
+* **Plug and Play (Auto-configuration):**
+* IPv6 mein **SLAAC (Stateless Address Autoconfiguration)** hota hai, jisse device network se connect hote hi bina kisi DHCP server ya manual setup ke khud apna IP address bana leta hai.
+
+
+* **Better Routing & No Router Fragmentation:**
+* Hierarchical addressing ki wajah se routing tables chhoti rehti hain. Saath hi routers packet ko fragment (todte) nahi hain, jisse packet forwarding aur fast ho jati hai.
+
+
+* **Better QoS (Quality of Service):**
+* IPv6 header mein **Flow Label** field hoti hai jo real-time traffic (jaise video streaming, voice calls) ko pehchan kar unhe high priority aur smooth delivery deti hai.
+
+
+
+
+
+---
+
+**• Conclusion**
+IPv6 ko IPv4 ki limitations (khaas kar IP addresses ki kami aur security) ko door karne ke liye banaya gaya hai. Apne huge address space, built-in security, aur fast routing ki wajah se IPv6 modern Internet aur IoT ka future hai.
     
 3. ⭐ **OSPF:** Explain OSPF operation or write a short note on OSPF.  
     **3 papers:** Nov–Dec 2021, Apr–May 2025, Apr–May 2026.
+  **Q3. OSPF: Explain OSPF operation or write a short note on OSPF.**
+
+---
+
+**Ans.**
+
+**• Introduction**
+
+* **OSPF (Open Shortest Path First)** ek popular **Link-State Routing Protocol** hai.
+* Yeh ek **Interior Gateway Protocol (IGP)** hai, matlab ek hi organization ya Autonomous System (AS) ke andar best path dhoondhne ke liye use hota hai.
+* Yeh **Dijkstra’s Shortest Path First (SPF) Algorithm** par kaam karta hai aur **Cost (Bandwidth)** ko metric ki tarah use karta hai (jitni zyada speed/bandwidth, utni kam cost).
+* Yeh **IP Protocol Number 89** par kaam karta hai.
+
+---
+
+**• OSPF Areas (Hierarchical Structure)**
+
+* Bade networks ko manage karne ke liye OSPF poore network ko chhote **Areas** mein baant deta hai:
+* **Area 0 (Backbone Area):** Yeh main central area hai jisse baaki saare areas jude rehte hain.
+* **Regular Areas (Area 1, Area 2...):** Yeh local networks hote hain jo Area 0 ke through aapas mein baat karte hain.
+
+
+
+**Diagram:**
+
+```text
+      +--------------+          +--------------+          +--------------+
+      |    Area 1    |          |    Area 0    |          |    Area 2    |
+      | (Regular)    |---[ABR]--|  (Backbone)  |--[ABR]---| (Regular)    |
+      +--------------+          +--------------+          +--------------+
+      *(ABR = Area Border Router)*
+
+```
+
+---
+
+**• OSPF Operation (Working Step-by-Step)**
+
+OSPF **5 simple steps** mein kaam karta hai:
+
+1. **Neighbor Discovery (Hello Packet):**
+* Sabse pehle har router apne aas-paas ke routers ko **Hello Packet** bhejta hai (har 10 second mein) taaki pata chale ki kaun-kaun se neighbors active hain.
+
+
+2. **Adjacency Banana (Database Sync):**
+* Jab do routers ek doosre ko pehchan lete hain, toh woh **Adjacency** banate hain aur apni link-state information exchange karne ke liye ready ho jate hain.
+
+
+3. **LSA Flooding (Link State Advertisement):**
+* Har router apne direct links ki details (IP, cost, status) ek packet mein daalta hai jise **LSA** kehte hain.
+* Yeh LSA poore area ke sabhi routers ko bheja jata hai (**Flooding**).
+
+
+4. **LSDB Banana (Link State Database):**
+* Sabhi routers se LSA milne ke baad, har router apne paas ek complete database (**LSDB**) bana leta hai. Ismein **poore network ka complete map** hota hai.
+
+
+5. **Shortest Path Calculate Karna (Dijkstra's Algo):**
+* Ab har router apne LSDB (network map) par **Dijkstra's Algorithm** chalata hai, sabse kam cost wala rasta nikalta hai, aur use apni **Routing Table** mein save kar leta hai.
+
+
+
+---
+
+**• OSPF Packet Types (5 Main Packets)**
+
+1. **Hello:** Neighbors dhoondhne aur unhe zinda (alive) rakhne ke liye.
+2. **DBD (Database Description):** Short summary bhej kar check karne ke liye ki kiske paas kya info hai.
+3. **LSR (Link State Request):** Missing link details mangne ke liye.
+4. **LSU (Link State Update):** Asli LSA packets (updates) bhejne ke liye.
+5. **LSAck (Link State Acknowledgement):** Update milne ki confirmation dene ke liye.
+
+---
+
+**• Advantages of OSPF**
+
+* **Fast Convergence:** Network mein koi link tootne par bahut jaldi naya rasta dhoondh leta hai.
+* **Loop-Free:** Poore network ka map hone ki wajah se routing loops nahi bante.
+* **No Hop Limit:** RIP mein sirf 15 hops ki limit thi, OSPF mein koi limit nahi hai (bade networks ke liye best).
+* **Bandwidth Based:** Yeh sirf hops (routers) nahi ginta, balki fast link (high bandwidth) ko priority deta hai.
+
+---
+
+**• Conclusion**
+OSPF aaj ke time ka sabse reliable aur fast routing protocol hai. Yeh **Hello packets**, **LSA flooding**, aur **Dijkstra's algorithm** ka use karke bade networks mein bina loop ke sabse best rasta dhoondhta hai.
     
 4. **ICMP:** Draw and explain the ICMP message format, or write a short note on ICMP.  
     **2 papers:** Nov–Dec 2021, Nov–Dec 2025.
-    
+    **Q4. ICMP: Draw and explain the ICMP message format, or write a short note on ICMP.**
+
+---
+
+**Ans.**
+
+**• Introduction**
+
+* **ICMP (Internet Control Message Protocol)** Network Layer (Layer 3) ka ek supporting protocol hai.
+* Kyunki **IP (Internet Protocol)** unreliable hota hai aur usmein error reporting ka koi system nahi hota, isliye **ICMP** ka use network mein hone wale **errors ko report karne** aur **network diagnostics (testing)** ke liye kiya jata hai.
+* Yeh IP datagram ke andar encapsulate hokar travel karta hai (**IP Protocol Number 1**).
+* **Famous Tools:** `PING` aur `TRACEROUTE` ICMP protocol ka hi use karte hain.
+
+---
+
+**• ICMP Message Format (Header = 8 Bytes)**
+
+Har ICMP message ka header **8 bytes** ka hota hai, aur uske neeche data section hota hai:
+
+```text
+  0                   1                   2                   3
+  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+ +---------------+---------------+-------------------------------+
+ |  Type (8 bit) |  Code (8 bit) |       Checksum (16 bit)       |
+ +---------------+---------------+-------------------------------+
+ |                Rest of the Header (32 bits)                   |
+ |        (Depends on Type & Code — e.g., Identifier, Seq No.)   |
+ +---------------------------------------------------------------+
+ |                 Data Section (Variable Length)                |
+ |         (Error info ya Ping ka test data hota hai)            |
+ +---------------------------------------------------------------+
+
+```
+
+**Fields Explanation:**
+
+1. **Type (8 bits):** Yeh batata hai ki ICMP message kis category ka hai (Jaise: Echo Request, Echo Reply, Destination Unreachable).
+2. **Code (8 bits):** Yeh us specific Type ka sub-type ya exact reason batata hai (Jaise: Network unreachable hai ya Host unreachable).
+3. **Checksum (16 bits):** Yeh poore ICMP message (header + data) mein error check karne ke liye use hota hai.
+4. **Rest of the Header (32 bits):** Is field ka use Type aur Code ke hisaab se badalta rehta hai (Jaise `Ping` mein ismein Identifier aur Sequence Number hota hai).
+5. **Data Section:**
+* **Error messages** mein iske andar us original IP packet ka header + pehle 8 bytes hote hain jiski wajah se error aaya tha.
+* **Query messages** mein iske andar testing data hota hai.
+
+
+
+---
+
+**• Types of ICMP Messages (2 Main Categories)**
+
+1. **Error-Reporting Messages:**
+Jab kisi packet ko deliver karne mein router ya host ko koi problem aati hai, toh woh sender ko yeh messages bhejta hai:
+* **Destination Unreachable (Type 3):** Jab packet destination tak nahi pahunch pata (e.g., network down ho).
+* **Source Quench (Type 4):** Jab network mein congestion ho jaye aur sender ko speed kam karne ko kaha jaye.
+* **Time Exceeded (Type 11):** Jab packet ka **TTL (Time-To-Live)** zero ho jaye (routing loop se bachne ke liye).
+* **Redirect (Type 5):** Jab router sender ko koi better/shorter path batata hai.
+
+
+2. **Query Messages (Request & Reply):**
+Yeh network check aur troubleshoot karne ke liye pair mein aate hain:
+* **Echo Request (Type 8) & Echo Reply (Type 0):** Yeh check karne ke liye ki koi server ya computer active (online) hai ya nahi (`PING` command).
+* **Timestamp Request (Type 13) & Reply (Type 14):** Do devices ke beech packet aane-jane ka time (RTT) aur clock sync check karne ke liye.
+
+
+
+---
+
+**• Conclusion**
+ICMP internet ka "feedback aur diagnostic system" hai. Yeh IP ki kami ko poora karta hai aur network admins ko `Ping` aur `Traceroute` jaise tools ke zariye network errors aur connectivity check karne mein madad karta hai.
 5. **Network Layer Functions:** Explain the main duties of the network layer.  
     **2 papers:** Nov–Dec 2021, Apr–May 2026.
-    
+
+---
+
+**Ans.**
+
+**• Introduction**
+
+* **Network Layer** OSI model ki **3rd layer** hai.
+* Yeh **Host-to-Host (Source-to-Destination) delivery** ke liye responsible hoti hai, matlab data packets ko ek computer se doosre computer tak poore internet (multiple networks) ke through pahunchati hai.
+* Is layer ka main protocol **IP (Internet Protocol)** hai aur main device **Router** hota hai.
+
+---
+
+**• Diagram (Host-to-Host Delivery):**
+
+```text
+   Source Host                                         Destination Host
+  +-----------+                                         +-----------+
+  |Application|                                         |Application|
+  +-----------+                                         +-----------+
+  | Transport |                                         | Transport |
+  +-----------+       [ Router 1 ]   [ Router 2 ]       +-----------+
+  |  Network  | -----> | Network | -> | Network | ----> |  Network  |
+  +-----------+        +---------+    +---------+       +-----------+
+  | Data Link |        |Data Link|    |Data Link|       | Data Link |
+  +-----------+        +---------+    +---------+       +-----------+
+  | Physical  | -----> |Physical | -> |Physical | ----> | Physical  |
+  +-----------+        +---------+    +---------+       +-----------+
+
+```
+
+---
+
+**• Main Duties**
+
+1. **Logical Addressing (IP Dena):**
+* Internet par har device ko uniquely pehchanne ke liye Network layer ek **Logical Address (IP Address)** deti hai.
+* Data Link layer ka MAC address sirf local network (LAN) mein kaam karta hai, jabki IP address poore world mein device ka pata batata hai.
+
+
+2. **Routing:**
+* Source se Destination tak pahunchne ke bahut saare raste (paths) hote hain.
+* **Routing** ka matlab hai in sabhi raston mein se **sabse best (shortest / lowest-cost) path** choose karna. Yeh kaam routing algorithms (RIP, OSPF) karte hain.
+
+
+3. **Packetizing:**
+* Sender side par Transport layer se aane wale data (Segment) par **Source IP** aur **Destination IP** ka header lagakar ek **IP Packet (Datagram)** banana **Packetizing** kehlata hai.
+* Receiver side par yeh header hata kar original data upar bhej diya jata hai.
+
+
+4. **Forwarding:**
+* Jab kisi Router ke paas koi packet aata hai, toh router uska Destination IP dekh kar apni **Routing Table** check karta hai aur packet ko sahi output port (agle router) par aage bhej deta hai. Ise **Forwarding** kehte hain.
+
+
+5. **Fragmentation (and Reassembly):**
+* Har network ki apni ek maximum packet size limit hoti hai jise **MTU (Maximum Transmission Unit)** kehte hain.
+* Agar IP packet ka size network ki limit se bada hota hai, toh Network layer use chhote-chhote pieces (**Fragments**) mein tod deti hai, aur destination par wapas jod deti hai.
+
+
+6. **Internetworking:**
+* Alag-alag tarah ke networks (jaise Wi-Fi, Ethernet, 4G/5G) ko aapas mein jod kar ek single bada network (Internet) banana taaki data unke beech smoothly transfer ho sake.
+
+
+
+> **Trick (Yaad rakhne ke liye):**
+> * **Data Link Layer ->** Ek hi network (**LAN**) mein delivery (MAC Address se).
+> * **Network Layer ->** Poore **World (Internet)** mein network-to-network delivery (IP Address se).
+> 
+> 
+
+---
+
+**• Conclusion**
+Network Layer internet communication ki backbone hai. Yeh IP addressing, routing, aur packet forwarding ke zariye ensure karti hai ki data duniya ke kisi bhi kone mein sahi destination computer tak pahunch jaye.
 
 ### Unit IV: Transport Layer
 
