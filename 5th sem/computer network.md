@@ -4,37 +4,1168 @@
 
 1. ⭐ **OSI Model:** Draw and explain the OSI reference model and the functions of each layer.  
     **4 papers:** Nov–Dec 2021, Apr–May 2025, Nov–Dec 2025, Apr–May 2026.
+      **Q1. OSI Model: Draw and explain the OSI reference model and the functions of each layer.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **OSI (Open Systems Interconnection)** model ko **ISO** (International Organization for Standardization) ne 1984 mein develop kiya tha.
+* Yeh ek conceptual framework hai jo samjhata hai ki network par do computers ke beech data kaise transfer hota hai.
+* Ismein poore network communication ko **7 layers** mein divide kiya gaya hai.
+* **Memory Trick (Bottom to Top):** **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way (Physical, Data Link, Network, Transport, Session, Presentation, Application).
+
+---
+
+**• OSI Reference Model (Diagram)**
+
+```text
+   Sender Side (Host A)                                  Receiver Side (Host B)
+  +---------------------+                               +---------------------+
+  | 7. Application      | <------ User Interface -----> | 7. Application      |  \
+  +---------------------+                               +---------------------+   |
+  | 6. Presentation     | <---- Format / Encryption --> | 6. Presentation     |   |-- Software Layers
+  +---------------------+                               +---------------------+   |
+  | 5. Session          | <------ Session Control ----> | 5. Session          |  /
+  +---------------------+                               +---------------------+
+  | 4. Transport        | <---- Process-to-Process ---> | 4. Transport        |  <-- Heart of OSI
+  +---------------------+                               +---------------------+
+  | 3. Network          | <------- Host-to-Host ------> | 3. Network          |  \
+  +---------------------+                               +---------------------+   |
+  | 2. Data Link        | <------- Hop-to-Hop --------> | 2. Data Link        |   |-- Hardware Layers
+  +---------------------+                               +---------------------+   |
+  | 1. Physical         | <====== Bits (0s & 1s) =====> | 1. Physical         |  /
+  +---------------------+       (Transmission Media)    +---------------------+
+
+```
+
+---
+
+**• Functions of Each Layer (Bottom to Top)**
+
+### **1. Physical Layer (Layer 1)**
+
+* **Data Unit:** Bits (`0` aur `1`).
+* **Functions:**
+* Yeh sabse neeche ki layer hai jo actual hardware (cables, connectors, hubs) se judi hoti hai.
+* Yeh binary bits ko electrical, optical (light), ya radio signals mein convert karke wire ya air par transmit karti hai.
+* Yeh bit rate (speed), topology (bus, star), aur transmission mode (simplex, half/full duplex) define karti hai.
+
+
+
+### **2. Data Link Layer (Layer 2)**
+
+* **Data Unit:** Frames.
+* **Functions:**
+* Yeh **Hop-to-Hop (Node-to-Node)** delivery karti hai (ek hi local network/LAN ke andar).
+* **Framing:** Network layer se aaye packets par header aur trailer lagakar **Frames** banati hai.
+* **Physical Addressing:** Devices ko pehchanne ke liye **MAC Address** add karti hai.
+* **Error & Flow Control:** CRC ke zariye errors pakadti hai aur sender ki speed control karti hai (Devices: Switch, Bridge).
+
+
+
+### **3. Network Layer (Layer 3)**
+
+* **Data Unit:** Packets (Datagrams).
+* **Functions:**
+* Yeh **Host-to-Host (Source-to-Destination)** delivery karti hai poore internet ke through.
+* **Logical Addressing:** Har device ko unique **IP Address** deti hai.
+* **Routing:** Source se Destination tak pahunchne ka **sabse best (shortest) path** choose karti hai (Devices: Router).
+
+
+
+### **4. Transport Layer (Layer 4)**
+
+* **Data Unit:** Segments (TCP) / Datagrams (UDP).
+* **Functions:**
+* Ise **Heart of OSI Model** kaha jata hai. Yeh **Process-to-Process** delivery (ek app se doosre app tak) karti hai.
+* **Port Addressing:** Sahi application tak data pahunchane ke liye **Port Number** use karti hai.
+* **Segmentation & Reassembly:** Bade data ko chhote segments mein todti hai aur receiver par wapas jodti hai.
+* **Reliability & Flow Control:** TCP ke zariye error-free delivery aur congestion control deti hai.
+
+
+
+### **5. Session Layer (Layer 5)**
+
+* **Data Unit:** Data.
+* **Functions:**
+* Yeh do devices ke beech communication session ko **establish (start), manage, aur terminate (close)** karti hai.
+* **Dialog Control:** Yeh decide karti hai ki communication half-duplex hoga ya full-duplex.
+* **Synchronization:** Bade file transfers mein **Checkpoints** add karti hai taaki agar beech mein internet cut jaye, toh file shuru se nahi balki last checkpoint se resume ho.
+
+
+
+### **6. Presentation Layer (Layer 6)**
+
+* **Data Unit:** Data.
+* **Functions:**
+* Ise **Translation Layer** bhi kehte hain kyunki yeh data ke format par kaam karti hai.
+* **Translation:** Data ko sender ke format se common network format (jaise ASCII, UTF-8, JPEG) mein badalti hai.
+* **Encryption & Decryption:** Security ke liye data ko unreadable code (Ciphertext) mein convert karti hai (e.g., SSL/TLS).
+* **Compression:** Data ka size kam karti hai taaki fast transfer ho sake.
+
+
+
+### **7. Application Layer (Layer 7)**
+
+* **Data Unit:** Data (Message).
+* **Functions:**
+* Yeh user ke sabse kareeb ki layer hai jo user aur network ke beech direct interface deti hai.
+* Yeh network services (jaise web browsing, email, file transfer) ko applications tak pahunchati hai.
+* **Protocols:** HTTP/HTTPS, FTP, SMTP, DNS, IMAP.
+
+
+
+---
+
+**• Summary Table (Quick Revision)**
+
+| Layer No. | Layer Name | Data Unit (PDU) | Main Function / Address |
+| --- | --- | --- | --- |
+| **7** | Application | Data | User interface (HTTP, SMTP, DNS) |
+| **6** | Presentation | Data | Encryption, Compression, Format |
+| **5** | Session | Data | Session setup & Checkpoints |
+| **4** | Transport | Segment | Process-to-Process (Port No., TCP/UDP) |
+| **3** | Network | Packet | Routing & IP Addressing (Router) |
+| **2** | Data Link | Frame | Framing & MAC Addressing (Switch) |
+| **1** | Physical | Bits | Raw bit transmission over cable/air |
+
+---
+
+**• Conclusion**
+OSI Reference Model networking ko samajhne aur troubleshoot karne ka standard blueprint hai. Har layer apna specific kaam karke complex network communication ko modular, simple, aur structured banati hai.
+
     
 2. ⭐ **Network Topologies:** Explain the types of network topology, with advantages and disadvantages.  
     **3 papers:** Nov–Dec 2021, Nov–Dec 2025, Apr–May 2026.
+    **Q2. Network Topologies: Explain the types of network topology, with advantages and disadvantages.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **Network Topology** ka matlab hai kisi computer network ke devices (nodes, computers, switches) aur cables (links) ka **physical ya logical layout (arrangement)**.
+* Yeh batata hai ki devices aapas mein kis tarah jude hue hain aur unke beech data kaise flow hota hai.
+
+---
+
+**• Types of Network Topology (6 Main Types)**
+
+### **1. Bus Topology**
+
+* **Structure:** Ismein sabhi computers ek single main cable (**Backbone Cable**) se drop lines aur taps ke zariye jude hote hain. Cable ke dono ends par **Terminators** lage hote hain.
+
+```text
+   [PC 1]          [PC 2]          [PC 3]
+     |               |               |
+  ===+===============+===============+===  <-- Backbone Cable
+ (Terminator)                    (Terminator)
+
+```
+
+* **Advantages:**
+* Install karna bahut easy aur sasta (low cost) hota hai.
+* Chhote networks ke liye kam cable lagti hai.
+
+
+* **Disadvantages:**
+* Agar main **Backbone Cable** kharab ho jaye, toh poora network band ho jata hai.
+* Zyada devices jodne par collisions badhte hain aur network slow ho jata hai.
+
+
+
+---
+
+### **2. Star Topology**
+
+* **Structure:** Ismein sabhi computers ek central device — jaise **Hub** ya **Switch** — se alag-alag dedicated cables ke zariye jude hote hain. Aajkal ke LANs mein yahi sabse zyada use hoti hai.
+
+```text
+         [PC 1]       [PC 2]
+            \           /
+             [ Switch  ]
+            /           \
+         [PC 3]       [PC 4]
+
+```
+
+* **Advantages:**
+* Ek cable ya ek computer kharab hone par baaki network par koi asar nahi padta.
+* Naya device add karna aur fault (kharabi) dhoondhna bahut aasan hai.
+
+
+* **Disadvantages:**
+* Agar central **Hub / Switch** fail ho jaye, toh poora network down ho jata hai.
+* Bus topology ke comparison mein zyada cable aur switch ka kharcha lagta hai.
+
+
+
+---
+
+### **3. Ring Topology**
+
+* **Structure:** Ismein har device apne aas-paas ke **do devices** se jud kar ek closed circle (**Ring**) banata hai. Data ek hi direction (unidirectional) mein ek computer se doosre computer par ghoomta hai (Token Passing).
+
+```text
+        [PC 1] --------> [PC 2]
+          ^                |
+          |                v
+        [PC 4] <-------- [PC 3]
+
+```
+
+* **Advantages:**
+* Data ek hi direction mein flow karta hai, isliye **collision nahi hota**.
+* Heavy traffic mein bhi Bus topology se better perform karta hai.
+
+
+* **Disadvantages:**
+* Ek bhi cable ya ek computer kharab hone par poora ring toot jata hai aur network ruk jata hai (jab tak Dual Ring na ho).
+* Naya device add ya remove karne par poore network ko disturb karna padta hai.
+
+
+
+---
+
+### **4. Mesh Topology**
+
+* **Structure:** Ismein network ka har device baaki **sabhi devices** se direct dedicated link ke zariye juda hota hai. Agar $n$ devices hain, toh total links = $\frac{n(n-1)}{2}$ hote hain.
+
+```text
+        [PC 1] --------- [PC 2]
+          |  \         /  |
+          |    \     /    |
+          |      \ /      |
+          |      / \      |
+          |    /     \    |
+          |  /         \  |
+        [PC 3] --------- [PC 4]
+
+```
+
+* **Advantages:**
+* **High Reliability:** Agar ek link kharab ho jaye, toh data doosre raste se chala jata hai (koi downtime nahi).
+* Dedicated link hone ki wajah se high speed aur privacy/security milti hai.
+
+
+* **Disadvantages:**
+* Bahut zyada cables aur I/O ports lagne ki wajah se **bahut mehengi (expensive)** hoti hai.
+* Installation aur wiring manage karna bahut complex hota hai.
+
+
+
+---
+
+### **5. Tree Topology**
+
+* **Structure:** Yeh **Bus** aur **Star** topology ka combination hai jisme devices ek **hierarchical (inverted tree)** structure mein jude hote hain. Ek central Root node se multiple Star networks jude rehte hain.
+
+```text
+               [ Root Switch ]
+               /             \
+        [ Switch 1 ]     [ Switch 2 ]
+         /        \       /        \
+      [PC 1]    [PC 2] [PC 3]    [PC 4]
+
+```
+
+* **Advantages:**
+* Bade networks (jaise college campus, corporate buildings) ko departments mein baant kar manage karna aasan hota hai.
+* Network ko expand karna (naye branches jodna) easy hai.
+
+
+* **Disadvantages:**
+* Agar main **Root Switch / Backbone** fail ho jaye, toh neeche ke saare networks disconnect ho jate hain.
+* Cables zyada lagti hain aur maintenance thoda complex hota hai.
+
+
+
+---
+
+### **6. Hybrid Topology**
+
+* **Structure:** Jab do ya do se zyada alag-alag topologies (jaise **Star + Ring** ya **Star + Mesh**) ko milakar ek bada network banaya jata hai, toh use Hybrid Topology kehte hain.
+* **Advantages:**
+* Bahut **flexible aur scalable** hota hai — apni zaroorat ke hisaab se design kiya ja sakta hai.
+* Reliable hota hai kyunki kisi ek branch ki kharabi poore network ko nahi rokti.
+
+
+* **Disadvantages:**
+* Design aur architecture bahut **complex** hota hai.
+* Installation aur hardware cost kaafi high hoti hai.
+
+
+
+---
+
+**• Summary Comparison Table**
+
+| Topology | Cost | Reliability | Main Advantage | Main Disadvantage |
+| --- | --- | --- | --- | --- |
+| **Bus** | Low | Low | Simple & cheap | Backbone fail = All down |
+| **Star** | Medium | High | Easy troubleshooting | Central switch fail = All down |
+| **Ring** | Medium | Low | No data collisions | Single break stops network |
+| **Mesh** | Very High | Very High | No single point of failure | Too many cables & costly |
+| **Tree** | High | Medium | Best for large hierarchies | Root failure affects all |
+| **Hybrid** | Very High | High | Flexible & scalable | Complex design & costly |
+
+---
+
+**• Conclusion**
+Kisi bhi network ke liye best topology uske budget, size, aur reliability requirement par depend karti hai. Chhote aur modern office LANs ke liye **Star Topology** best hai, jabki critical aur high-security networks ke liye **Mesh** ya **Hybrid Topology** use ki jati hai.
     
 3. **Guided and Unguided Media:** Compare guided and unguided transmission media, with examples.  
     **2 papers:** Nov–Dec 2021, Apr–May 2025.
+    **Q3. Guided and Unguided Media: Compare guided and unguided transmission media, with examples.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **Transmission Media** Physical Layer (Layer 1) ka woh rasta (channel) hai jiske zariye data signals (bits) sender se receiver tak travel karte hain.
+* Ise **2 main categories** mein baanta gaya hai:
+1. **Guided Media (Wired):** Jisme signals ek physical wire ya cable ke andar travel karte hain.
+2. **Unguided Media (Wireless):** Jisme signals bina kisi wire ke hawa (air) ya space mein electromagnetic waves ke roop mein travel karte hain.
+
+
+
+---
+
+**• Diagram (Classification of Transmission Media)**
+
+```text
+                        [ Transmission Media ]
+                         /                  \
+                        /                    \
+        [ Guided Media (Wired) ]      [ Unguided Media (Wireless) ]
+           /       |        \              /        |         \
+          /        |         \            /         |          \
+   Twisted Pair  Coaxial   Optical    Radio     Microwave    Infrared
+      Cable       Cable     Fiber     Waves       Waves        Waves
+
+```
+
+---
+
+### **1. Guided Media (Wired Media)**
+
+* Ismein data ko ek fixed physical path (cable) ke andar guide kiya jata hai. Yeh high speed aur security deta hai.
+* **Examples:**
+1. **Twisted Pair Cable:** Do insulated copper wires aapas mein lipat kar (twisted) banayi jati hain taaki interference (crosstalk) kam ho.
+* *Types:* **UTP** (Unshielded — LAN cables) aur **STP** (Shielded).
+
+
+2. **Coaxial Cable:** Ismein beech mein ek thick copper core hota hai jiske upar insulation aur metallic shield hoti hai.
+* *Use:* Cable TV aur purane broadband connections mein.
+
+
+3. **Optical Fiber Cable:** Yeh glass ya plastic ke patle fibers se bani hoti hai aur electrical signals ki jagah **Light Pulses** mein data bhejti hai.
+* *Use:* Sabse fast speed aur long-distance internet backbones ke liye.
+
+
+
+
+
+---
+
+### **2. Unguided Media (Wireless Media)**
+
+* Ismein koi physical wire nahi hoti; signals antennas ke zariye air/vacuum mein broadcast kiye jate hain.
+* **Examples:**
+1. **Radio Waves:** Yeh **omnidirectional** (charo dishaon mein) failti hain aur deewaron ko paar kar sakti hain.
+* *Use:* FM Radio, Wi-Fi, Bluetooth, aur Mobile networks.
+
+
+2. **Microwaves:** Yeh **unidirectional** (seedhi line — Line-of-Sight) mein travel karti hain, isliye sender aur receiver antennas ko aamne-saamne rakhna padta hai.
+* *Use:* Satellite communication aur cellular towers ke beech.
+
+
+3. **Infrared Waves:** Yeh bahut short range ke liye hoti hain aur deewaron ko paar **nahi** kar sakti.
+* *Use:* TV Remote controls aur wireless mouse/keyboards.
+
+
+
+
+
+---
+
+**• Comparison: Guided vs Unguided Media**
+
+| Feature | Guided Media (Wired) | Unguided Media (Wireless) |
+| --- | --- | --- |
+| **Medium / Path** | Physical cables/wires use hoti hain. | Air / Vacuum (wireless waves) use hoti hain. |
+| **Signal Direction** | Directed (Sirf cable ke andar hi jata hai). | Undirected (Hawa mein failta hai). |
+| **Speed & Bandwidth** | **High** (khaas kar Optical Fiber mein). | **Medium / Low** (Guided ke comparison mein). |
+| **Security** | **High** (Cable kaat kar hi data chura sakte hain). | **Low** (Signals ko hawa mein intercept kiya ja sakta hai). |
+| **Interference / Noise** | Kam (Shielding se bachaya ja sakta hai). | Zyada (Weather, walls, aur doosre signals se asar padta hai). |
+| **Mobility (Movement)** | **No** (Devices wire se bandhe rehte hain). | **Yes** (Chalte-phirte bhi connect reh sakte hain). |
+| **Installation Cost** | High (Bade areas mein cable bichhana mehenga hai). | Low (Towers/routers lagane ke baad easy coverage). |
+| **Examples** | Twisted Pair, Coaxial, Optical Fiber. | Radio Waves, Microwaves, Infrared. |
+
+---
+
+**• Conclusion**
+**Guided Media** aur **Unguided Media** dono modern networking ke liye zaroori hain. Jahan high speed, stability, aur security chahiye (jaise servers, data centers, office LANs) wahan **Guided Media** best hai, aur jahan mobility aur easy connectivity chahiye (jaise smartphones, laptops, remote areas) wahan **Unguided Media** use hota hai.
+
     
 4. **Network Architecture:** Define network architecture and explain it with a diagram.  
     **1 paper:** Apr–May 2025.
+     
+**Q4. Network Architecture: Define network architecture and explain it with a diagram.**
+
+---
+
+**Ans.**
+
+**• Definition:**
+
+* **Network Architecture** ka matlab hai kisi computer network ka **complete design aur blueprint**, jo yeh define karta hai ki network ke hardware devices, software, cables/wireless links, aur protocols kaise organized hain aur computers aapas mein data aur resources kaise share karenge.
+* Architecture ke basis par computer networks ko **2 main types** mein baanta gaya hai:
+1. **Peer-to-Peer (P2P) Architecture**
+2. **Client-Server Architecture**
+
+
+
+---
+
+### **1. Peer-to-Peer (P2P) Network Architecture**
+
+* **Concept:** Is architecture mein sabhi computers (**Peers**) ke paas **equal power aur responsibility** hoti hai. Koi ek central server nahi hota; har computer ek hi samay par Client (data lene wala) aur Server (data dene wala) dono ka kaam kar sakta hai.
+* **Use:** Chhote networks (ghar ya chhote office — 2 se 10 computers) ke liye best hota hai.
+
+**Diagram:**
+
+```text
+        [ Computer A ] <----------------> [ Computer B ]
+              ^                                   ^
+              | \                               / |
+              |   \                           /   |
+              |     \                       /     |
+              |       v                   v       |
+              |         [ Computer E ]            |
+              |       ^                   ^       |
+              |     /                       \     |
+              |   /                           \   |
+              v /                               \ v
+        [ Computer C ] <----------------> [ Computer D ]
+
+```
+
+* **Advantages:**
+* Setup karna bahut **aasan aur sasta** hota hai (mehange server ya network OS ki zaroorat nahi).
+* Agar ek computer kharab ho jaye, toh baaki network kaam karta rehta hai.
+
+
+* **Disadvantages:**
+* **Security kam** hoti hai kyunki har computer ka apna alag control hota hai.
+* Central backup nahi hota aur bade networks (50+ PCs) ke liye suitable nahi hai.
+
+
+
+---
+
+### **2. Client-Server Network Architecture**
+
+* **Concept:** Is architecture mein ek powerful central computer hota hai jise **Server** kehte hain, jo saare resources (files, database, printers, websites) ko store aur manage karta hai. Baaki sabhi devices (**Clients** — laptops, mobiles) server se services ke liye **Request** bhejte hain aur server unhe **Response** deta hai.
+* **Use:** Internet, banking, colleges, aur badi companies mein yahi architecture use hota hai.
+
+**Diagram:**
+
+```text
+        [ Client 1 ]         [ Client 2 ]         [ Client 3 ]
+             |                    |                    |
+             |  (Request)         |  (Request)         |  (Request)
+             v                    v                    v
+      +-------------------------------------------------------+
+      |                       INTERNET                        |
+      +-------------------------------------------------------+
+                                  |
+                                  v
+                        [ Central Server ]
+                    (Data, Files & Services)
+
+```
+
+* **Advantages:**
+* **High Security:** Server par central password aur security rules lagaye ja sakte hain.
+* **Centralized Backup:** Saara data ek hi jagah server par safe rehta hai, isliye backup lena easy hai.
+* **Scalable:** Ismein hazaron clients ko aasani se joda ja sakta hai.
+
+
+* **Disadvantages:**
+* Dedicated Server aur software kharidne ki wajah se **setup mehenga (expensive)** hota hai.
+* **Single Point of Failure:** Agar main Server down ho jaye, toh kisi bhi client ko service nahi mil pati.
+
+
+
+---
+
+**• Comparison: Peer-to-Peer vs Client-Server**
+
+| Feature | Peer-to-Peer (P2P) | Client-Server |
+| --- | --- | --- |
+| **Central Server** | Nahi hota (Sab equal hain). | Ek dedicated central Server hota hai. |
+| **Cost** | Sasta (Low cost). | Mehenga (High cost). |
+| **Security** | Low (Kam secure). | High (Strong centralized security). |
+| **Data Storage** | Har computer par alag-alag (Decentralized). | Ek hi central Server par (Centralized). |
+| **Best For** | Chhote networks (< 10 devices). | Bade networks, Internet, Enterprises. |
+
+---
+
+**• Conclusion**
+Network Architecture kisi bhi network ki working aur efficiency तय karta hai. Chhote aur low-budget setups ke liye **Peer-to-Peer Architecture** simple aur best hai, jabki badi organizations aur internet services ke liye high security aur management dene wala **Client-Server Architecture** use kiya jata hai.
     
 5. **LAN, MAN and WAN:** Compare these networks by coverage, ownership, speed, and examples.  
     **1 paper:** Nov–Dec 2025.
-    
+    **Q5. LAN, MAN and WAN: Compare these networks by coverage, ownership, speed, and examples.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* Geographical area (coverage) aur size ke basis par computer networks ko **3 main categories** mein baanta gaya hai:
+1. **LAN (Local Area Network)**
+2. **MAN (Metropolitan Area Network)**
+3. **WAN (Wide Area Network)**
+
+
+
+---
+
+**• Diagram (Coverage Hierarchy)**
+
+```text
+  +-------------------------------------------------------------------+
+  |  WAN (Wide Area Network — Countries / Whole World / Internet)     |
+  |                                                                   |
+  |   +-----------------------------------------------------------+   |
+  |   |  MAN (Metropolitan Area Network — Within a City / Town)   |   |
+  |   |                                                           |   |
+  |   |   +-----------------------+   +-----------------------+   |   |
+  |   |   | LAN (Room / Building) |   | LAN (Office / Campus) |   |   |
+  |   |   +-----------------------+   +-----------------------+   |   |
+  |   +-----------------------------------------------------------+   |
+  +-------------------------------------------------------------------+
+
+```
+
+---
+
+### **1. LAN (Local Area Network)**
+
+* **Coverage:** Yeh sabse chhota network hota hai jo ek room, ghar, office building, ya school/college campus (up to a few kilometers) tak faila hota hai.
+* **Ownership:** **Private** — Kisi ek person, school, ya company ka khud ka network hota hai.
+* **Speed:** **Very High** (100 Mbps se 10 Gbps tak) kyunki devices paas-paas hote hain aur congestion kam hota hai.
+* **Examples:** Home Wi-Fi network, College Computer Lab, Office Ethernet network.
+
+### **2. MAN (Metropolitan Area Network)**
+
+* **Coverage:** Yeh LAN se bada aur WAN se chhota hota hai; yeh ek **poore shehar (City)** ya town (10 km se 50 km tak) ko cover karta hai. Ismein kai LANs aapas mein jude hote hain.
+* **Ownership:** **Private ya Public** — Aksar telecom companies, local cable operators, ya city government ise own aur manage karti hain.
+* **Speed:** **Moderate to High** (10 Mbps se 1 Gbps tak), jo LAN se thodi kam par WAN se zyada hoti hai.
+* **Examples:** City Cable TV network, ek hi shehar mein kisi bank ki sabhi branches ko jodne wala network.
+
+### **3. WAN (Wide Area Network)**
+
+* **Coverage:** Yeh sabse bada network hai jo countries, continents, ya **poori duniya (Global)** ko cover karta hai. Yeh hazaron LANs aur MANs ko aapas mein jodta hai.
+* **Ownership:** **Public / Distributed** — Kisi ek insaan ya company ka is par poora control nahi hota; kai ISPs, telecom companies, aur governments milkar ise chalate hain.
+* **Speed:** **Low to Moderate** (LAN aur MAN ke comparison mein slow) kyunki data bahut lambi doori aur kai routers/satellites se hokar guzarta hai.
+* **Examples:** **The Internet** (duniya ka sabse bada WAN), ATM banking network across the country, 4G/5G cellular networks.
+
+---
+
+**• Comparison Table: LAN vs MAN vs WAN**
+
+| Feature | LAN (Local Area Network) | MAN (Metropolitan Area Network) | WAN (Wide Area Network) |
+| --- | --- | --- | --- |
+| **Full Form** | Local Area Network | Metropolitan Area Network | Wide Area Network |
+| **Coverage Area** | Chhota area (Room, Building, Campus — up to 2-5 km) | Medium area (Ek poora City / Town — up to 50 km) | Bahut bada area (Countries / Whole World) |
+| **Ownership** | **Private** (Single person ya organization) | **Private or Public** (Telecom / Local operator) | **Public / Shared** (Multiple ISPs & Governments) |
+| **Data Speed** | **Very High** (100 Mbps – 10 Gbps) | **Moderate / High** (10 Mbps – 1 Gbps) | **Low / Moderate** (1 Mbps – few hundred Mbps) |
+| **Propagation Delay** | Bahut kam (Low latency) | Moderate | Zyada (High latency due to long distance) |
+| **Setup & Maintenance Cost** | **Low** (Sasta aur easy setup) | **Moderate** | **Very High** (Optical fibers, satellites, routers) |
+| **Technologies Used** | Ethernet (IEEE 802.3), Wi-Fi | FDDI, Metro Ethernet, Cable TV | MPLS, Leased Lines, Satellite, 4G/5G |
+| **Examples** | Home Wi-Fi, Office LAN, College Lab | City Cable TV Network | **Internet**, National Bank ATM Network |
+
+---
+
+**• Conclusion**
+**LAN, MAN, aur WAN** apni coverage aur zaroorat ke hisaab se alag-alag kaam aate hain. Ek building ke andar fast connectivity ke liye **LAN**, ek shehar ke networks ko jodne ke liye **MAN**, aur poori duniya ko aapas mein connect karne ke liye **WAN (Internet)** use hota hai.
 
 ### Unit II: Data Link Layer
 
 1. ⭐ **HDLC:** What is HDLC? Explain its features, frame types, and operation.  
     **3 papers:** Nov–Dec 2021, Apr–May 2025, Apr–May 2026.
+     **Q1. What is HDLC? Explain its features, frame types, and operations.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **HDLC (High-Level Data Link Control)** ek **bit-oriented** Data Link Layer (Layer 2) protocol hai jise ISO ne develop kiya hai.
+* Yeh point-to-point aur multipoint dono links par reliable aur error-free data transfer karne ke kaam aata hai.
+* Aaj ke modern protocols (jaise PPP) ka base HDLC hi hai.
+
+---
+
+**• Features of HDLC**
+
+* **Bit-Oriented:**
+* HDLC data ko characters (bytes) ki jagah **bits (0s aur 1s)** ke form mein treat karta hai, jisse kisi bhi tarah ka data (text, image, audio) aasani se bheja ja sakta hai.
+
+
+* **Bit Stuffing:**
+* Frame ke start aur end mein ek special flag pattern (`01111110`) hota hai.
+* Agar asli data ke andar lagatar paanch `1` (`11111`) aa jayein, toh sender ek extra `0` insert (**Bit Stuffing**) kar deta hai taaki receiver use flag samajh kar confuse na ho. Receiver side par yeh `0` hata diya jata hai.
+
+
+* **Error Detection:**
+* HDLC frame mein **FCS (Frame Check Sequence)** field hoti hai jo **CRC (Cyclic Redundancy Check)** ka use karke transmission mein hone wale errors ko pakadti hai.
+
+
+* **Flow & Error Control:**
+* Yeh **Sliding Window Protocol** (Go-Back-N aur Selective Repeat ARQ) ka use karke sender ki speed control karta hai (Flow Control) aur lost ya corrupt frames ko dobara bhejta hai (Error Control).
+
+
+* **Full-Duplex Communication:**
+* Ismein dono devices ek hi samay par data send aur receive kar sakte hain (Piggybacking ka use karke data ke saath hi ACK bhej diya jata hai).
+
+
+
+---
+
+**• HDLC Frame Format**
+
+Har HDLC frame mein **6 main fields** hoti hain:
+
+```text
++----------+----------+----------+-------------------------+----------+----------+
+|   Flag   | Address  | Control  |   Information (Data)    |   FCS    |   Flag   |
+| (8 bits) | (8 bits) | (8/16 b) |    (Variable Length)    | (16/32b) | (8 bits) |
++----------+----------+----------+-------------------------+----------+----------+
+ 01111110                                                                01111110
+
+```
+
+1. **Flag (`01111110`):** Frame ki shuruat (Start) aur ant (End) batata hai.
+2. **Address:** Receiver (Secondary station) ka address batata hai.
+3. **Control:** Yeh batata hai ki frame kis type ka hai (I, S, ya U) aur ismein sequence numbers hote hain.
+4. **Information (Data):** Ismein upper layer (Network layer) se aaya hua asli data hota hai (sirf I-frame mein hota hai).
+5. **FCS (Frame Check Sequence):** Error detection ke liye CRC bits hoti hain.
+
+---
+
+**• Frame Types (3 Types)**
+
+Control field ke starting bits ke basis par HDLC frames **3 tarah** ke hote hain:
+
+1. **I-Frame (Information Frame):**
+* **First Bit:** `0` se start hota hai.
+* **Kaam:** Asli user data transfer karne ke liye use hota hai. Ismein piggybacked acknowledgement (`N(R)`) bhi ja sakta hai.
+
+
+```text
++---+-----------+-----+-----------+
+| 0 |   N(S)    | P/F |   N(R)    |   (N(S) = Send Seq No., N(R) = Ack No.)
++---+-----------+-----+-----------+
+
+```
+
+
+2. **S-Frame (Supervisory Frame):**
+* **First 2 Bits:** `10` se start hota hai.
+* **Kaam:** Flow control aur Error control ke liye use hota hai (jaise ACK bhejna ya frame resend karne ko kehna). Ismein data field nahi hoti.
+
+
+```text
++---+---+---------+-----+-----------+
+| 1 | 0 | Code(2) | P/F |   N(R)    |   (Code: RR, RNR, REJ, SREJ)
++---+---+---------+-----+-----------+
+
+```
+
+
+3. **U-Frame (Unnumbered Frame):**
+* **First 2 Bits:** `11` se start hota hai.
+* **Kaam:** Link management ke liye use hota hai — jaise connection banana (Setup) aur connection todna (Disconnect).
+
+
+```text
++---+---+---------+-----+-----------+
+| 1 | 1 | Code(2) | P/F |  Code(3)  |   (SABM, UA, DISC)
++---+---+---------+-----+-----------+
+
+```
+
+
+
+---
+
+**• Operation of HDLC (3 Phases)**
+
+HDLC ka operation **3 simple phases** mein poora hota hai:
+
+```text
+   Station A                                           Station B
+       |                                                   |
+       |  1. SABM (U-Frame) [Connection Req]               |  Phase 1:
+       | ------------------------------------------------> |  Link Setup
+       |  2. UA (U-Frame) [Connection Accepted]            |
+       | <------------------------------------------------ |
+       |                                                   |
+       |  3. I-Frame: N(S)=0, N(R)=0 [Data 0]              |  Phase 2:
+       | ------------------------------------------------> |  Data Transfer
+       |  4. I-Frame: N(S)=1, N(R)=0 [Data 1]              |
+       | ------------------------------------------------> |
+       |  5. S-Frame: RR, N(R)=2 [Ack for 0 & 1]           |
+       | <------------------------------------------------ |
+       |                                                   |
+       |  6. DISC (U-Frame) [Disconnect Req]               |  Phase 3:
+       | ------------------------------------------------> |  Disconnect
+       |  7. UA (U-Frame) [Disconnect Confirmed]           |
+       | <------------------------------------------------ |
+
+```
+
+1. **Phase 1: Link Setup (Connection Banana):**
+* Station A ek U-frame **`SABM`** (Set Asynchronous Balanced Mode) bhej kar connection ki request karta hai.
+* Station B **`UA`** (Unnumbered Acknowledgement) bhej kar connection accept karta hai.
+
+
+2. **Phase 2: Data Transfer (Data Bhejna):**
+* Station A **`I-Frames`** ke zariye data bhejta hai (`N(S)=0`, `N(S)=1`).
+* Station B **`S-Frame (RR - Receive Ready)`** (`N(R)=2`) bhej kar confirm karta hai ki dono frames mil gaye hain aur woh agla frame (2) receive karne ke liye ready hai.
+
+
+3. **Phase 3: Disconnect (Connection Todna):**
+* Data transfer poora hone par Station A **`DISC`** (Disconnect) frame bhejta hai.
+* Station B **`UA`** bhej kar confirm karta hai aur link close ho jata hai.
+
+
+
+
+
+---
+
+**• Conclusion**
+HDLC Data Link Layer ka ek foundation protocol hai. Apne bit-stuffing, CRC error detection, aur 3-phase operation ki wajah se yeh do devices ke beech ek reliable aur structured communication provide karta hai.
     
 2. ⭐ **ARQ and Sliding Window:** Explain sliding-window error control and protocols such as Stop-and-Wait, Go-Back-N, or Selective Repeat.  
     **3 papers:** Nov–Dec 2021, Nov–Dec 2025, Apr–May 2026.
+     **Q2. Explain Sliding-Window Error Control and ARQ Protocols (Stop-and-Wait, Go-Back-N, and Selective Repeat).**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* Data Link Layer par data transfer karte samay frames lost ya corrupt ho sakte hain. In errors ko theek karne ke liye **ARQ (Automatic Repeat Request)** protocols use hote hain.
+* **Sliding Window Concept:** Ismein sender aur receiver dono ke paas ek imaginary box (**Window**) hota hai jo batata hai ki bina ACK ka intezar kiye ek saath kitne frames bheje ya receive kiye ja sakte hain.
+* Jaise-jaise frames ka ACK milta jata hai, yeh window aage **slide** hoti jati hai, jisse network speed (efficiency) badh jati hai.
+
+---
+
+**• 3 Main ARQ Protocols**
+
+### **1. Stop-and-Wait ARQ**
+
+* **Concept:** Ismein Sender window size = **1** aur Receiver window size = **1** hota hai.
+* **Working:**
+* Sender ek frame bhejta hai aur **ruk (Stop)** jata hai.
+* Jab tak Receiver se **ACK** nahi mil jata, sender agla frame nahi bhejta.
+* Agar ek fixed time (**Timeout**) tak ACK nahi aata, toh sender usi frame ko dobara bhejta hai.
+
+
+* **Limitation:** Bahut slow hota hai kyunki ek frame bhej kar har baar wait karna padta hai.
+
+**Diagram:**
+
+```text
+   Sender                                   Receiver
+     |  1. Frame 0                             |
+     | --------------------------------------> |
+     |  2. ACK 1                               |
+     | <-------------------------------------- |
+     |  3. Frame 1 (Lost X)                    |
+     | -------------------X                    |
+     |  [Timeout]                              |
+     |  4. Resend Frame 1                      |
+     | --------------------------------------> |
+     |  5. ACK 0                               |
+     | <-------------------------------------- |
+
+```
+
+---
+
+### **2. Go-Back-N ARQ**
+
+* **Concept:** Ismein Sender window size = **$N$** (e.g., 4) aur Receiver window size = **1** hota hai.
+* **Working:**
+* Sender bina ACK ka wait kiye ek saath **$N$ frames** bhej sakta hai.
+* Receiver sirf **in-order (sequence se)** frames hi accept karta hai.
+* **Error Handling:** Agar beech ka koi ek frame (jaise Frame 1) lost ya corrupt ho jaye, toh receiver uske baad aane wale sabhi frames (Frame 2, 3) ko **discard (reject)** kar deta hai.
+* Sender timeout hone par wapas **us lost frame par jata hai (Go-Back-N)** aur uske baad ke saare frames dobara bhejta hai.
+
+
+
+**Diagram (Window Size N = 3):**
+
+```text
+   Sender                                   Receiver
+     |  1. Frame 0                             |
+     | --------------------------------------> | (Accepted)
+     |  2. Frame 1 (Lost X)                    |
+     | -------------------X                    |
+     |  3. Frame 2                             |
+     | --------------------------------------> | (Discarded - Out of order!)
+     |  [Timeout for Frame 1]                  |
+     |  4. Resend Frame 1                      |
+     | --------------------------------------> | (Accepted)
+     |  5. Resend Frame 2                      |
+     | --------------------------------------> | (Accepted)
+
+```
+
+---
+
+### **3. Selective Repeat ARQ**
+
+* **Concept:** Ismein Sender window size = **$N$** aur Receiver window size = **$N$** (dono barabar) hote hain.
+* **Working:**
+* Yeh Go-Back-N ki kami ko door karta hai. Ismein receiver **out-of-order frames** ko bhi accept karke apne buffer mein store kar leta hai.
+* **Error Handling:** Agar koi frame (jaise Frame 1) lost ho jaye, toh receiver ek **NAK (Negative Acknowledgement)** bhejta hai.
+* Sender saare frames dobara bhejne ki jagah **sirf wahi kharab/lost frame (Selectively)** dobara bhejta hai.
+
+
+* **Advantage:** Bandwidth waste nahi hoti, sabse fast aur efficient ARQ protocol hai.
+
+**Diagram (Window Size N = 3):**
+
+```text
+   Sender                                   Receiver
+     |  1. Frame 0                             |
+     | --------------------------------------> | (Accepted)
+     |  2. Frame 1 (Lost X)                    |
+     | -------------------X                    |
+     |  3. Frame 2                             |
+     | --------------------------------------> | (Stored in Buffer)
+     |  4. NAK 1 (Send only Frame 1)           |
+     | <-------------------------------------- |
+     |  5. Resend ONLY Frame 1                 |
+     | --------------------------------------> | (Accepted & Sorted: 0,1,2)
+
+```
+
+---
+
+**• Comparison Table (Quick Diff)**
+
+| Feature | Stop-and-Wait | Go-Back-N | Selective Repeat |
+| --- | --- | --- | --- |
+| **Sender Window Size** | 1 | $N$ | $N$ |
+| **Receiver Window Size** | 1 | 1 | $N$ |
+| **Out-of-Order Frames** | Not possible | Discarded (Rejected) | Accepted & Buffered |
+| **Retransmission** | Single lost frame | Lost frame + all after it | **Only** the lost frame |
+| **Efficiency / Speed** | Very Low (Slowest) | Medium | High (Fastest) |
+| **Complexity** | Very Simple | Moderate | Complex (Needs sorting) |
+
+---
+
+**• Conclusion**
+Sliding Window ARQ protocols network ki efficiency aur reliability dono badhate hain. **Stop-and-Wait** simple hai par slow hai, **Go-Back-N** pipelining deta hai par bandwidth waste karta hai, jabki **Selective Repeat** sirf lost frame ko resend karke best performance deta hai.
+
     
 3. **ATM:** Explain the ATM reference model and its layers.  
     **2 papers:** Nov–Dec 2021, Apr–May 2025.
+     **Q3. ATM: Explain the ATM reference model and its layers.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **ATM (Asynchronous Transfer Mode)** ek high-speed networking technology hai jo ek hi network par **Voice, Video, aur Data** teeno ko ek saath fast speed se transfer karne ke liye banayi gayi hai.
+* Normal packets (variable size) ki jagah ATM fixed-size chhote packets use karta hai jinhe **Cells** kehte hain.
+* **ATM Cell Size:** Fixed **53 Bytes** (**5 Bytes Header** + **48 Bytes Payload/Data**).
+* Yeh connection-oriented (Virtual Circuits) aur cell-switching technology par kaam karta hai.
+
+---
+
+**• ATM Reference Model (3D Cube Architecture)**
+
+ATM model OSI model se thoda alag hota hai. Ismein **3 Layers** aur **3 Planes** hote hain:
+
+```text
+                 +-----------------------------------+
+                 |       Upper Layers (User Data)    |
+                 +-----------------------------------+
+                 |   ATM Adaptation Layer (AAL)      |  <-- 3. Layer 3 (SAR + CS)
+                 +-----------------------------------+
+                 |            ATM Layer              |  <-- 2. Layer 2 (53-byte Cell)
+                 +-----------------------------------+
+                 |          Physical Layer           |  <-- 1. Layer 1 (Bits / Wire)
+                 +-----------------------------------+
+                  \          \           \
+                   \          \           \
+              [User Plane] [Control] [Management]
+                            [Plane]    [Plane]
+
+```
+
+---
+
+**• Layers of ATM Reference Model (3 Main Layers)**
+
+### **1. Physical Layer (Bottom Layer)**
+
+* Yeh sabse neeche ki layer hai jo actual hardware (optical fiber, twisted pair cable) aur bits (`0` aur `1`) ke transmission ko handle karti hai.
+* **Iske 2 Sub-layers hote hain:**
+* **PMD (Physical Medium Dependent):** Bits ko physical signals (light/electrical) mein badal kar wire par bhejta hai aur timing manage karta hai.
+* **TC (Transmission Convergence):** ATM cells ko bits ke stream mein convert karta hai, **HEC (Header Error Control)** generate/check karta hai, aur cell boundaries pehchanta hai.
+
+
+
+### **2. ATM Layer (Middle Layer)**
+
+* Yeh ATM network ka core hai (OSI ke Data Link + Network layer jaisa kaam karta hai).
+* **Main Functions:**
+* **Cell Construction:** Upper layer se 48 bytes ka data lekar usmein **5-byte ATM Header** lagata hai aur 53-byte ka cell banata hai.
+* **Routing & Switching:** Header mein **VPI (Virtual Path Identifier)** aur **VCI (Virtual Channel Identifier)** ka use karke cells ko sahi raaste (switches) se destination tak pahunchata hai.
+* **Multiplexing / Demultiplexing:** Alag-alag connections ke cells ko ek line par combine karta hai aur receiver par alag karta hai.
+
+
+
+### **3. ATM Adaptation Layer (AAL) (Top Layer)**
+
+* Yeh layer upper layers (applications) aur ATM layer ke beech bridge ka kaam karti hai.
+* Kyunki applications ka data bada aur variable size ka hota hai (jaise file, video), AAL use chhote **48-byte pieces** mein todta hai taaki ATM layer use carry kar sake.
+* **Iske 2 Sub-layers hote hain:**
+* **CS (Convergence Sublayer):** Service-dependent kaam karta hai (jaise error handling, timing recovery for voice/video).
+* **SAR (Segmentation and Reassembly):**
+* **Sender side:** Bade data ko 48-byte ke chunks mein todta (**Segmentation**) hai.
+* **Receiver side:** 48-byte chunks ko wapas jod kar original data banata (**Reassembly**) hai.
+
+
+
+
+
+*(Note: Traffic ke hisaab se AAL ke types hote hain — AAL1 for Constant Bit Rate/Voice, AAL2 for Variable Bit Rate/Video, AAL3/4 & AAL5 for Computer Data).*
+
+---
+
+**• Three Planes of ATM Model**
+
+1. **User Plane:** Asli user data transfer, flow control, aur error recovery handle karta hai.
+2. **Control Plane:** Signaling ka kaam karta hai — jaise Virtual Connection banana (call setup) aur todna (call release).
+3. **Management Plane:** Poore system aur baaki planes ke beech coordination aur network monitoring (Layer Management & Plane Management) karta hai.
+
+---
+
+**• Conclusion**
+ATM Reference Model apne **53-byte fixed cell size** aur **3-layer architecture** (Physical, ATM, AAL) ki wajah se bahut kam delay aur high speed deta hai, jisse voice, video, aur data ek hi network par smoothly transfer ho pate hain.
+
     
 4. **Error Detection:** Describe error-detection techniques and explain one with an example.  
     **1 paper:** Nov–Dec 2025.
+      **Q4. Error Detection: Describe error-detection techniques and explain one with an example.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* Jab data network par ek device se doosre device tak travel karta hai, toh noise ya interference ki wajah se bits (`0` se `1` ya `1` se `0`) badal sakti hain. Ise **Transmission Error** kehte hain.
+* **Error Detection** ka matlab hai receiver side par yeh pata lagana ki aaya hua data sahi hai ya corrupt ho chuka hai.
+* Iske liye sender asli data ke saath kuch extra bits (**Redundant Bits**) jod kar bhejta hai.
+
+---
+
+**• Error-Detection Techniques (3 Main Methods)**
+
+### **1. Parity Check (VRC - Vertical Redundancy Check)**
+
+* Yeh sabse simple error-detection technique hai.
+* Ismein sender data ke saath **1 extra bit (Parity Bit)** jodta hai taaki poore data mein `1`s ki total sankhya **Even** (Even Parity) ya **Odd** (Odd Parity) ban jaye.
+* **Example (Even Parity):** Agar data `1011001` hai (isme chaar `1`s hain, jo pehle se even hai), toh parity bit `0` hogi -> `10110010`.
+* **Limitation:** Yeh sirf single-bit error pakad sakta hai; agar 2 bits ek saath badal jayein, toh yeh fail ho jata hai.
+
+### **2. Checksum**
+
+* Yeh method mostly **Transport Layer (TCP/UDP)** aur **Network Layer (IP)** mein use hota hai.
+* **Sender Side:** Data ko equal size ke segments (chunks) mein baanta jata hai, sabko binary addition se joda jata hai, aur final sum ka **1's Complement** nikal kar use **Checksum** ke roop mein data ke saath bhej diya jata hai.
+* **Receiver Side:** Receiver saare data chunks aur checksum ko jod kar 1's complement nikalta hai. Agar result **0** aaye toh data sahi hai, warna error hai.
+
+### **3. CRC (Cyclic Redundancy Check)**
+
+* Yeh sabse powerful aur reliable error-detection technique hai, jo **Data Link Layer (Ethernet, HDLC)** mein use hoti hai.
+* Yeh **Binary Division (Modulo-2 XOR Division)** par kaam karti hai.
+* Sender aur Receiver dono ke paas pehle se ek common **Divisor (Generator Polynomial)** hota hai.
+
+---
+
+**• Detailed Explanation with Example: CRC (Cyclic Redundancy Check)**
+
+**Working Steps:**
+
+1. **Sender Side:**
+* Agar Divisor $n$ bits ka hai, toh asli data ke end mein **$n - 1$ zeros (`0`s)** lagaye jate hain.
+* Ab is naye data ko Divisor se **XOR division** kiya jata hai.
+* Division ke baad jo **Remainder (CRC bits)** bachta hai, use un $n - 1$ zeros ki jagah replace karke receiver ko bhej diya jata hai.
+
+
+2. **Receiver Side:**
+* Receiver aaye hue poora data (**Data + CRC**) ko usi same Divisor se divide karta hai.
+* Agar **Remainder = 0** aata hai -> **No Error** (Data Accept).
+* Agar **Remainder $\neq$ 0** aata hai -> **Error Detected** (Data Reject).
+
+
+
+**Numerical Example:**
+
+* **Original Data:** `1101`
+* **Divisor (Generator):** `1011` (4 bits, so $n = 4$)
+
+**Step 1: Sender Side (Append $n-1 = 3$ zeros)**
+
+* Data after adding 3 zeros = `1101000`
+* Divide `1101000` by `1011` (using XOR: same bits = `0`, different bits = `1`):
+
+```text
+          1110  (Quotient)
+        +---------
+  1011  | 1101000
+          1011
+          ----
+           1100
+           1011
+           ----
+            1110
+            1011
+            ----
+             1010
+             1011
+             ----
+              001  <--- Remainder (CRC = 001)
+
+```
+
+* **Transmitted Data (Data + CRC):** `1101` + `001` = **`1101001`**
+
+**Step 2: Receiver Side (Verify by dividing `1101001` by `1011`)**
+
+```text
+          1110
+        +---------
+  1011  | 1101001
+          1011
+          ----
+           1100
+           1011
+           ----
+            1110
+            1011
+            ----
+             1011
+             1011
+             ----
+              000  <--- Remainder is 0 (No Error!)
+
+```
+
+* Kyunki remainder `000` aaya hai, receiver confirm kar leta hai ki data bilkul sahi hai.
+
+---
+
+**• Conclusion**
+Error-detection techniques network communication ki reliability badhati hain. **Parity Check** simple hai, **Checksum** upper layers mein use hota hai, aur **CRC** apni high accuracy ki wajah se Data Link Layer par burst errors pakadne ke liye sabse best maana jata hai.
+
     
 5. **Ethernet and CSMA:** Explain CSMA protocols and Ethernet access methods/frame format.  
     **1 paper:** Apr–May 2025.
-    
+    **Q5. Ethernet and CSMA: Explain CSMA protocols and Ethernet access methods/frame format.**
+
+---
+
+**Ans.**
+
+**• Introduction:**
+
+* **Ethernet (IEEE 802.3)** Wired LAN (Local Area Network) ki sabse popular technology hai jo Data Link Layer aur Physical Layer par kaam karti hai.
+* Jab ek hi shared cable (medium) se kai computers jude hote hain, toh agar do computers ek saath data bhej dein toh **Collision** (data takrana) ho jata hai.
+* Collision rokne ke liye **CSMA (Carrier Sense Multiple Access)** protocols use kiye jate hain.
+
+---
+
+**• CSMA Protocols (Carrier Sense Multiple Access)**
+
+* **Basic Rule ("Listen Before Talk"):** Data bhejne se pehle har device cable (medium) ko sunta (sense karta) hai ki line free (idle) hai ya busy.
+* **CSMA ke 3 Persistence Methods:**
+1. **1-Persistent CSMA:** Device lagatar line ko check karta rehta hai. Jaise hi line free hoti hai, woh **turant (100% probability ke saath)** data bhej deta hai. (Ismein collision ka chance thoda zyada rehta hai).
+2. **Non-Persistent CSMA:** Agar line busy hai, toh device lagatar check karne ki jagah ek **random time** ke liye wait karta hai aur phir se check karta hai. (Collision kam hota hai, par delay badh jata hai).
+3. **p-Persistent CSMA:** Line free hone par device **$p$ probability** ke saath data bhejta hai, aur $(1 - p)$ probability ke saath agle time slot tak wait karta hai.
+
+
+
+---
+
+**• Ethernet Access Method: CSMA/CD (Collision Detection)**
+
+* Traditional Wired Ethernet **CSMA/CD (Carrier Sense Multiple Access with Collision Detection)** method use karta hai.
+* *(Note: Wireless Wi-Fi mein **CSMA/CA — Collision Avoidance** use hota hai).*
+
+**Working Steps of CSMA/CD:**
+
+1. **Carrier Sense (Listen):** Device check karta hai ki channel idle (free) hai ya busy.
+2. **Transmit Data:** Channel free milne par device data frame bhejna shuru karta hai aur saath-saath line ko monitor bhi karta rehta hai.
+3. **Collision Detection:** Agar do devices ek hi samay par data bhej dein aur signal takra jaye (voltage level badh jaye), toh collision detect ho jata hai.
+4. **Jam Signal & Backoff:** Collision hote hi device transmission rok kar ek **Jam Signal** bhejta hai taaki sabko pata chal jaye, aur phir **Binary Exponential Backoff** algorithm se ek random time wait karke dobara data bhejta hai.
+
+---
+
+**• Ethernet Frame Format (IEEE 802.3)**
+
+Standard Ethernet frame mein **7 fields** hoti hain (Minimum frame size = **64 Bytes**, Maximum = **1518 Bytes**):
+
+```text
++----------+-------+-------------+-------------+--------+-------------------+----------+
+| Preamble |  SFD  | Destination |   Source    | Length |  Data & Padding   |   CRC    |
+| (7 Bytes)| (1 B) | Address(6B) | Address(6B) | (2 B)  | (46 - 1500 Bytes) | (4 Bytes)|
++----------+-------+-------------+-------------+--------+-------------------+----------+
+
+```
+
+**Fields Explanation:**
+
+1. **Preamble (7 Bytes):** Ismein `10101010` ka pattern hota hai jo sender aur receiver ki clocks ko **synchronize** karta hai.
+2. **SFD (Start Frame Delimiter - 1 Byte):** Iski value `10101011` hoti hai. Last ke do `11` receiver ko batate hain ki ab asli frame shuru hone wala hai.
+3. **Destination Address (6 Bytes):** Receiver device ka **48-bit MAC Address** hota hai.
+4. **Source Address (6 Bytes):** Sender device ka **48-bit MAC Address** hota hai.
+5. **Length / Type (2 Bytes):** Yeh batata hai ki aage Data field mein kitne bytes ka data hai (ya kaunsa upper-layer protocol jaise IPv4/IPv6 use ho raha hai).
+6. **Data & Padding (46 to 1500 Bytes):**
+* Ismein Network Layer se aaya hua asli IP packet hota hai.
+* **Padding:** Minimum data size **46 bytes** hona zaroori hai (taaki collision detect ho sake). Agar data 46 bytes se kam ho, toh extra dummy bits (**Padding**) jod di jati hain.
+
+
+7. **CRC (Cyclic Redundancy Check - 4 Bytes):** Receiver side par frame mein transmission errors check karne ke liye use hota hai.
+
+---
+
+**• Conclusion**
+Ethernet aur CSMA/CD local area networks (LAN) ki neev hain. CSMA/CD shared cable par collisions ko smartly handle karta hai, jabki IEEE 802.3 frame format MAC addressing aur CRC error detection ke zariye fast aur reliable data delivery ensure karta hai.
 
 ### Unit III: Network Layer
 
