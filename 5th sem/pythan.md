@@ -1891,166 +1891,74 @@ print(result)
 
 ### Q5. Explain Reshaping and Flattening in NumPy with a program showing 1D, 2D, and 3D examples. (8 Marks)
 
-#### 1. Introduction
+## **Reshaping and Flattening in NumPy (8 Marks)**
 
-* **NumPy** allows changing the dimensions (shape) of an existing array without altering its underlying data values.
-* **Two Key Shape Operations:**
-1. **Reshaping (`.reshape()`):** Converts an array from one shape/dimension to another (e.g., 1D $\rightarrow$ 2D or 3D).
-2. **Flattening (`.flatten()` / `.ravel()`):** Converts any multi-dimensional array (2D or 3D) back into a **single 1D array**.
+### **1. Reshaping in NumPy**
 
+**Definition:** Reshaping means changing the shape of an array without changing its data.
 
+- We use the `reshape()` function.
+- It converts a 1D array into 2D or 3D array.
+- The total number of elements must remain the same.
 
----
-
-#### 2. Reshaping a NumPy Array (`.reshape()`)
-
-* **`.reshape(new_shape)`** changes the rows, columns, or depth of an array **without changing its elements**.
-* **Golden Rule:** Total number of elements before and after reshaping **must remain equal** (e.g., 12 elements can become `(3, 4)`, `(4, 3)`, or `(2, 2, 3)`).
-* **Using `-1` (Auto-Dimension):** Passing `-1` tells NumPy to automatically calculate that dimension size.
-
-##### Syntax
-
-```python
-array.reshape(dim1, dim2, ...)
+**Syntax:**
 
 ```
-
-##### Example 1: 1D to 2D Array
-
-```python
-import numpy as np
-
-# 1D array with 6 elements
-arr_1d = np.array([1, 2, 3, 4, 5, 6])
-
-# Reshape 1D -> 2D (2 rows, 3 columns)
-arr_2d = arr_1d.reshape(2, 3)
-
-print("2D Array:\n", arr_2d)
-
+array.reshape(rows, columns)
 ```
 
-##### Output
+### **2. Flattening in NumPy**
 
-```text
-2D Array:
- [[1 2 3]
-  [4 5 6]]
+**Definition:** Flattening means converting a multi-dimensional array (2D or 3D) into a 1D array.
 
-```
+- We use the `flatten()` function.
+- It converts all elements into a single row.
+- Original array does not change.
 
-##### Example 2: 1D to 3D Array
-
-```python
-# 1D array with 8 elements
-arr = np.array([10, 20, 30, 40, 50, 60, 70, 80])
-
-# Reshape 1D -> 3D (2 blocks, 2 rows, 2 columns)
-arr_3d = arr.reshape(2, 2, 2)
-
-print("3D Array:\n", arr_3d)
+**Syntax:**
 
 ```
-
-##### Output
-
-```text
-3D Array:
- [[[10 20]
-   [30 40]]
-
-  [[50 60]
-   [70 80]]]
-
-```
-
----
-
-#### 3. Flattening a NumPy Array (`.flatten()` & `.ravel()`)
-
-* **Flattening** collapses a multi-dimensional array (2D, 3D, or N-D) into a **1D flat array**.
-* **Two Methods in NumPy:**
-1. **`.flatten()`**: Always returns a **new independent copy** in memory (changes to flattened array do **not** affect the original).
-2. **`.ravel()`**: Returns a **memory view** whenever possible (faster, but modifying it can change the original array).
-
-
-
-##### Syntax
-
-```python
 array.flatten()
-array.ravel()
-
 ```
 
-##### Example: 2D and 3D to 1D Array
-
-```python
-import numpy as np
-
-# 2D Array
-arr_2d = np.array([[1, 2, 3],
-                   [4, 5, 6]])
-flat_from_2d = arr_2d.flatten()
-print("Flattened 2D:", flat_from_2d)
-
-# 3D Array
-arr_3d = np.array([[[1, 2], [3, 4]],
-                   [[5, 6], [7, 8]]])
-flat_from_3d = arr_3d.flatten()
-print("Flattened 3D:", flat_from_3d)
+### **3. Python Program (1D, 2D and 3D Examples)**
 
 ```
-
-##### Output
-
-```text
-Flattened 2D: [1 2 3 4 5 6]
-Flattened 3D: [1 2 3 4 5 6 7 8]
-
+import numpy as np# 1D Arraya = np.array([1, 2, 3, 4, 5, 6])print("1D Array:")print(a)# Reshape 1D into 2Db = a.reshape(2, 3)print("\n2D Array:")print(b)# Reshape 1D into 3Dc = a.reshape(1, 2, 3)print("\n3D Array:")print(c)# Flatten 3D into 1Dd = c.flatten()print("\nFlattened Array:")print(d)
 ```
 
----
-
-#### 4. Complete Combined Python Program (1D $\rightarrow$ 2D $\rightarrow$ 3D $\rightarrow$ 1D)
-
-```python
-import numpy as np
-
-# Step 1: Create 1D Array (12 elements)
-arr1d = np.arange(1, 13)
-print("1D Array:", arr1d)
-
-# Step 2: Reshape 1D to 2D (3x4)
-arr2d = arr1d.reshape(3, 4)
-print("\n2D Array (3x4):\n", arr2d)
-
-# Step 3: Reshape 1D to 3D (2x2x3)
-arr3d = arr1d.reshape(2, 2, 3)
-print("\n3D Array (2x2x3):\n", arr3d)
-
-# Step 4: Flatten 3D back to 1D
-flat_arr = arr3d.flatten()
-print("\nFlattened back to 1D:", flat_arr)
+### **4. Output**
 
 ```
+1D Array:
+[1 2 3 4 5 6]
 
----
+2D Array:
+[[1 2 3]
+ [4 5 6]]
 
-#### 5. Difference Between Reshaping and Flattening
+3D Array:
+[[[1 2 3]
+  [4 5 6]]]
 
-| Feature | Reshaping (`.reshape()`) | Flattening (`.flatten()`) |
-| --- | --- | --- |
-| **Purpose** | Converts array into **any valid target shape** (`2D`, `3D`, etc.) | Converts multi-dimensional array strictly into **1D** |
-| **Argument Needed** | Requires target dimensions (e.g., `.reshape(2, 3)`) | Takes **no shape arguments** (`.flatten()`) |
-| **Memory Behavior** | Usually returns a **view** (shares memory) | Always returns a **new copy** in memory |
-| **Example** | `arr.reshape(2, 3)` | `arr.flatten()` |
+Flattened Array:
+[1 2 3 4 5 6]
+```
 
----
+### **5. Difference Between Reshaping and Flattening**
 
-#### 6. Conclusion
+| Reshaping                        | Flattening                       |
+| -------------------------------- | -------------------------------- |
+| Changes the shape of an array.   | Converts array into 1D.          |
+| Uses `reshape()`.                | Uses `flatten()`.                |
+| Can create 2D or 3D arrays.      | Creates only 1D array.           |
+| Number of elements remains same. | Number of elements remains same. |
 
-* **Reshaping (`.reshape()`)** restructures 1D arrays into **2D matrices or 3D tensors** for mathematical modeling, while **Flattening (`.flatten()`)** collapses multi-dimensional arrays back into **1D vectors**—essential for feeding data into Machine Learning algorithms.
+### **Conclusion**
+
+Reshaping is used to change the dimensions of an array, whereas flattening is used to convert a multi-dimensional array into a one-dimensional array.
+
+**Exam Tip:** 8 marks ke liye definition, syntax, program, output aur difference zaroor likhna.
 
 ---
 
