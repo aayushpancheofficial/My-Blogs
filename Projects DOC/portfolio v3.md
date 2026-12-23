@@ -1,11 +1,11 @@
-<img width="90%" alt="Desktop View" src="https://github.com/user-attachments/assets/eb4e2542-27c8-4389-acf0-2338fe48743b" />
-
-
 | **Title** | **How I Built My Developer Portfolio From Scratch** |
 | :---: | :--- |
 | **subtitle** | Complete roadmap from wireframing and architecture to themes, dynamic Markdown blogs, PWA, and Vercel deployment. |
 | **date** | 2026-12-23 |
 | **category** | Projects DOC |
+
+<img width="90%" alt="Desktop View" src="https://github.com/user-attachments/assets/eb4e2542-27c8-4389-acf0-2338fe48743b" />
+
 
 A developer portfolio should feel like more than a static resume. This roadmap walks through every phase I used to design, architect, optimize, and deploy ==yellow:aayushpanche.vercel.app== — including live GitHub Markdown blogging, custom themes, interactive widgets, and a clean senior-level folder structure.
 
