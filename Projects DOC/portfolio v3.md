@@ -3,7 +3,6 @@ title: How I Built My Developer Portfolio From Scratch
 subtitle: Complete roadmap from wireframing to Vercel deployment.
 date: 2026-12-23
 category: Projects DOC
-tags: [react, vite, pwa]
 ---
 
 <img width="90%" alt="Desktop View" src="https://github.com/user-attachments/assets/eb4e2542-27c8-4389-acf0-2338fe48743b" />
