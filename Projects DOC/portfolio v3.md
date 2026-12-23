@@ -14,7 +14,7 @@ A developer portfolio should feel like more than a static resume. This roadmap w
 
 | Area | Details |
 | :--- | :--- |
-| Live URL | `https://aayushpanche.vercel.app` |
+| Live URL | https://aayushpanche.vercel.app |
 | Core Stack | React 19, Vite 8, React Router 7, Vanilla Modular CSS |
 | Special Libraries | Lenis (Smooth Scroll), Marked (Markdown), PDF.js |
 | Dynamic Data | GitHub API (`My-Blogs` repo), Last.fm + iTunes preview |
