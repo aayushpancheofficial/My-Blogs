@@ -1,4 +1,4 @@
-<img width="1692" height="765" alt="image" src="https://github.com/user-attachments/assets/3ef37fee-5cc7-4d1e-979b-717b4661b4a1" />
+<img width="992" height="465" alt="image" src="https://github.com/user-attachments/assets/3ef37fee-5cc7-4d1e-979b-717b4661b4a1" />
 
 | **Title project** | PlantVerse |
 | :--- | :--- |
