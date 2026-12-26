@@ -5,7 +5,7 @@
 ## My Story — A Small-Town Boy With Bigger Dreams
 *This is not a success story. It's just a little part of my journey, so far.*
 
-### 01. Childhood — A Quiet Boy
+01. Childhood — A Quiet Boy
 
 Hi, I'm Aayush.
 
@@ -17,7 +17,7 @@ I still remember that I couldn't even write properly until around 4th standard. 
 
 That's why I eventually chose Mathematics in 11th and 12th.
 
-### 02. School Days — The First Dream
+02. School Days — The First Dream
 
 Until 10th standard, I studied in a small school in my village. Things started changing when I entered 11th standard. COVID arrived, schools closed, and everything went online.
 
@@ -29,7 +29,7 @@ I began watching IIT-related videos and blogs. One person who inspired me a lot 
 
 Slowly, I became fascinated by IIT Guwahati. I don't know exactly why, but I started imagining myself there. I imagined the campus, the people, the environment, and the kind of life I could experience. For me, IIT Guwahati wasn't just a college. It represented the life I wanted to live — a life beyond the boundaries of my small village. I fell in love with that dream.
 
-### 03. JEE Preparation — Trying My Best
+03. JEE Preparation — Trying My Best
 
 I enrolled in a JEE preparation batch and started studying seriously. For the first time in my life, I had a clear goal. I remember studying almost 20 hours a day during one phase of my preparation. I was pushing myself because I wanted to make that dream come true.
 
@@ -41,7 +41,7 @@ The result was painful. I couldn't clear JEE, and I also failed my 12th board ex
 
 Eventually, I cleared my 12th through the supplementary examination. But I still didn't know what to do next.
 
-### 04. Kota — One More Attempt
+04. Kota — One More Attempt
 
 <img width="500" height="801" alt="WhatsApp Image 2026-11-09 at 10 38 10 PM" src="https://github.com/user-attachments/assets/8b560ab5-85ad-4809-9811-1cf3e6b0380e" />
 
@@ -55,7 +55,7 @@ I realised how much I still had to learn. I tried, but things didn't work out th
 
 I became demotivated. It was difficult to accept that the dream I had carried for so long wasn't becoming reality. After discussing things with my elder brother, I decided to join a private engineering college. I moved forward, but somewhere inside, I still had regret. Sometimes I wondered whether all those years of preparation, expectations, and dreams had gone to waste.
 
-### 05. College Life — A New Beginning
+05. College Life — A New Beginning
 
 I joined SSIPMT Raipur to pursue B.Tech in Computer Science and Engineering. My first year was quite different from my school life.
 
@@ -63,7 +63,7 @@ I started enjoying college life. I played outdoor games, tried different activit
 
 Another challenge was English. Coming from a Hindi-medium background, I struggled with English communication. Understanding technical concepts was one thing, but expressing my thoughts in English was another challenge. I still had a lot to improve. But slowly, things started changing.
 
-### 06. Discovering Technology
+06. Discovering Technology
 
 During my second year, I started looking at technology more seriously. I became interested in web development and started learning how websites actually work. I explored HTML, CSS, JavaScript, and eventually React and backend development.
 
@@ -98,8 +98,7 @@ My dreams are simple, even if the journey isn't:
 
 Because in the end, real happiness comes from <span style="color:red">growth, respect, and purpose.</span>
 
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7llZDWkmz7JsHn5nIWiPP7?utm_source=generator&si=11c1c37d28084c78" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7llZDWkmz7JsHn5nIWiPP7?utm_source=generator&theme=0&si=11c1c37d28084c78" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 ---
 
 ## Quotes
