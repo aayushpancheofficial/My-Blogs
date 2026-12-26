@@ -43,13 +43,13 @@ Eventually, I cleared my 12th through the supplementary examination. But I still
 
 ### 04. Kota — One More Attempt
 
-<img width="1600" height="1201" alt="WhatsApp Image 2026-11-09 at 10 38 10 PM" src="https://github.com/user-attachments/assets/8b560ab5-85ad-4809-9811-1cf3e6b0380e" />
+<img width="500" height="801" alt="WhatsApp Image 2026-11-09 at 10 38 10 PM" src="https://github.com/user-attachments/assets/8b560ab5-85ad-4809-9811-1cf3e6b0380e" />
 
 I wasn't ready to give up on my dream. I wanted to experience the life I had imagined for myself, so I decided to take a drop year and go to Kota for JEE preparation. I'm genuinely thankful to my family for supporting me and allowing me to go there.
 
 I joined a coaching batch and started preparing again. But Kota was a completely different world. Everywhere I looked, I saw students who were incredibly focused and hardworking. Some studied day and night. The competition was intense, and honestly, it scared me.
 
-<img width="1201" height="1600" alt="WhatsApp Image 2026-11-09 at 10 37 55 PM" src="https://github.com/user-attachments/assets/f14db324-23f7-4633-91ba-391f531ba917" />
+<img width="501" height="800" alt="WhatsApp Image 2026-11-09 at 10 37 55 PM" src="https://github.com/user-attachments/assets/f14db324-23f7-4633-91ba-391f531ba917" />
 
 I realised how much I still had to learn. I tried, but things didn't work out this time either. I couldn't clear JEE.
 
@@ -98,7 +98,7 @@ My dreams are simple, even if the journey isn't:
 
 Because in the end, real happiness comes from <span style="color:red">growth, respect, and purpose.</span>
 
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2Z6NuidijVp8AAAqN5moZ1?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7llZDWkmz7JsHn5nIWiPP7?utm_source=generator&si=11c1c37d28084c78" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
 ---
 
